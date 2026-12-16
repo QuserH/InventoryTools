@@ -5,7 +5,6 @@ using InventoryTools.Logic.Editors;
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
@@ -36,12 +35,12 @@ public class TooltipLocationScopeLimitSetting : Setting<List<InventorySearchScop
         if (disableColouring != true && HasValueSet(configuration))
         {
             ImGui.PushStyleColor(ImGuiCol.Text, ImGuiColors.HealerGreen);
-            ImGui.LabelText("##" + Key + "标签", Name);
+            ImGui.LabelText("##" + Key + "Label", Name);
             ImGui.PopStyleColor();
         }
         else
         {
-            ImGui.LabelText("##" + Key + "标签", Name);
+            ImGui.LabelText("##" + Key + "Label", Name);
         }
 
         ImGui.SetNextItemWidth(InputSize - 26);
@@ -55,7 +54,7 @@ public class TooltipLocationScopeLimitSetting : Setting<List<InventorySearchScop
         if (disableReset != true && HasValueSet(configuration))
         {
             ImGui.SameLine();
-            if (ImGui.Button("重置##" + Key + "重置"))
+            if (ImGui.Button("Reset##" + Key + "Reset"))
             {
                 Reset(configuration);
             }
@@ -68,10 +67,8 @@ public class TooltipLocationScopeLimitSetting : Setting<List<InventorySearchScop
     }
 
     public override string Key { get; set; } = "TooltipLocationScopeLimit";
-    public override string Name { get; set; } = "添加物品位置（搜索位置）";
-    public override string HelpText { get; set; } = "在悬浮提示中显示你持有物品的位置时，搜索应包括哪些背包？";
-
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.ToolTips;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.AddItemLocations;
+    public override string Name { get; set; } = "Add Item Locations (Search Locations)";
+    public override string HelpText { get; set; } = "When showing the locations of the items you own in the tooltip, which inventories should be included in the search?";
+    
     public override string Version => "1.7.0.11";
 }

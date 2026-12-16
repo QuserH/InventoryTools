@@ -14,8 +14,6 @@ public class ShopHighlightingNpcNameplateIconSetting : GenericBooleanSetting
             "商店高亮 - 名牌图标",
             "商店物品高亮时，在世界中相关 NPC 的名牌上显示小商人图标。",
             true,
-            SettingCategory.Highlighting,
-            SettingSubCategory.ShopHighlighting,
             "15.0.4",
             logger,
             imGuiService)

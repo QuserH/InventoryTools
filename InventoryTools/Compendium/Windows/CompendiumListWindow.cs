@@ -19,7 +19,6 @@ using InventoryTools.Services;
 using InventoryTools.Ui;
 using Microsoft.Extensions.Logging;
 using Serilog.Events;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Compendium.Windows;
 
@@ -39,9 +38,13 @@ public class CompendiumListWindow : CompendiumWindow
     private object? _currentTab = null;
     private bool _defaultGroupSet = false;
 
+    private object? _pendingTab = null;
+
+    private object? _lastFollowedGroup = null;
+
     public delegate Owned<CompendiumListWindow> Factory(ICompendiumType compendiumType);
 
-    public CompendiumListWindow(ILogger<CompendiumListWindow> logger, WindowState windowState, CompendiumSectionStateService sectionStateService, MediatorService mediator, ImGuiService imGuiService, InventoryToolsConfiguration configuration, ICompendiumType compendiumType, IPluginLog pluginLog, IEnumerable<IMenuWindow> menuWindows, IEnumerable<ICompendiumType> compendiumTypes) : base(logger, mediator, imGuiService, configuration, compendiumType.Plural + " 窗口")
+    public CompendiumListWindow(ILogger<CompendiumListWindow> logger, WindowState windowState, CompendiumSectionStateService sectionStateService, MediatorService mediator, ImGuiService imGuiService, InventoryToolsConfiguration configuration, ICompendiumType compendiumType, IPluginLog pluginLog, IEnumerable<IMenuWindow> menuWindows, IEnumerable<ICompendiumType> compendiumTypes) : base(logger, mediator, imGuiService, configuration, compendiumType.Plural + " Window")
     {
         _windowState = windowState;
         _sectionStateService = sectionStateService;
@@ -68,6 +71,41 @@ public class CompendiumListWindow : CompendiumWindow
     private void SetSavedGrouping(string? newGrouping)
     {
         _sectionState?.Set("grouping", newGrouping);
+    }
+
+    private string GetFollowKey(ICompendiumGrouping grouping)
+    {
+        return "follow_current_group_" + grouping.Key;
+    }
+
+    private bool IsFollowingCurrentGroup(ICompendiumGrouping grouping)
+    {
+        return ((AllaganLib.Interface.FormFields.IConfigurable<string?>)_sectionState!).Get(GetFollowKey(grouping)) == "true";
+    }
+
+    private void SetFollowingCurrentGroup(ICompendiumGrouping grouping, bool follow)
+    {
+        _sectionState?.Set(GetFollowKey(grouping), follow ? "true" : null);
+    }
+
+    private bool HasTab(object groupKey)
+    {
+        return _compendiumTabs?.Any(c => Equals(c.Key, groupKey)) ?? false;
+    }
+
+    private void UpdateFollowedGroup()
+    {
+        if (_compendiumGrouping?.CurrentGroupFunc == null || !IsFollowingCurrentGroup(_compendiumGrouping))
+        {
+            return;
+        }
+
+        var currentGroup = _compendiumGrouping.CurrentGroupFunc();
+        if (currentGroup != null && !Equals(currentGroup, _lastFollowedGroup))
+        {
+            _lastFollowedGroup = currentGroup;
+            _pendingTab = currentGroup;
+        }
     }
 
     public override void DrawWindow()
@@ -119,11 +157,14 @@ public class CompendiumListWindow : CompendiumWindow
         }
         else
         {
+            UpdateFollowedGroup();
             using (var tabBar = ImRaii.TabBar(_compendiumGrouping.Key, ImGuiTabBarFlags.FittingPolicyScroll | ImGuiTabBarFlags.ListPopupButton))
             {
                 if (tabBar)
                 {
                     _compendiumTabs ??= GetTabs(_compendiumGrouping);
+                    var pendingTab = _pendingTab;
+                    _pendingTab = null;
                     if (_compendiumTabs == null)
                     {
                         MediatorService.Publish(_table.Value.Draw(_windowState, new Vector2(0, 0)));
@@ -132,7 +173,13 @@ public class CompendiumListWindow : CompendiumWindow
                     {
                         foreach (var tab in _compendiumTabs)
                         {
-                            using (var tabItem = ImRaii.TabItem(tab.Value, ImGuiTabItemFlags.NoReorder))
+                            var tabFlags = ImGuiTabItemFlags.NoReorder;
+                            if (pendingTab != null && Equals(tab.Key, pendingTab))
+                            {
+                                tabFlags |= ImGuiTabItemFlags.SetSelected;
+                            }
+
+                            using (var tabItem = ImRaii.TabItem(tab.Value, tabFlags))
                             {
                                 if (tabItem)
                                 {
@@ -159,26 +206,26 @@ public class CompendiumListWindow : CompendiumWindow
             {
                 if (menuBar)
                 {
-                    using (var menu = ImRaii.Menu("文件"))
+                    using (var menu = ImRaii.Menu("File"))
                     {
                         if (menu)
                         {
-                            if (ImGui.MenuItem("设置"))
+                            if (ImGui.MenuItem("Configuration"))
                             {
                                 this.MediatorService.Publish(new OpenGenericWindowMessage(typeof(ConfigurationWindow)));
                             }
 
-                            if (ImGui.MenuItem("更新日志"))
+                            if (ImGui.MenuItem("Changelog"))
                             {
                                 this.MediatorService.Publish(new OpenGenericWindowMessage(typeof(ChangelogWindow)));
                             }
 
-                            if (ImGui.MenuItem("帮助"))
+                            if (ImGui.MenuItem("Help"))
                             {
                                 this.MediatorService.Publish(new OpenGenericWindowMessage(typeof(HelpWindow)));
                             }
 
-                            if (ImGui.MenuItem("启用详细日志", "",
+                            if (ImGui.MenuItem("Enable Verbose Logging", "",
                                     this._pluginLog.MinimumLogLevel == LogEventLevel.Verbose))
                             {
                                 if (this._pluginLog.MinimumLogLevel == LogEventLevel.Verbose)
@@ -191,12 +238,12 @@ public class CompendiumListWindow : CompendiumWindow
                                 }
                             }
 
-                            if (ImGui.MenuItem("生成支持信息包"))
+                            if (ImGui.MenuItem("Generate Support Dump"))
                             {
                                 this.MediatorService.Publish(new OpenGenericWindowMessage(typeof(SupportDumpWindow)));
                             }
 
-                            if (ImGui.MenuItem("报告问题"))
+                            if (ImGui.MenuItem("Report a Issue"))
                             {
                                 "https://github.com/Critical-Impact/InventoryTools".OpenBrowser();
                             }
@@ -206,7 +253,7 @@ public class CompendiumListWindow : CompendiumWindow
                                 "https://ko-fi.com/critical_impact".OpenBrowser();
                             }
 
-                            if (ImGui.MenuItem("关闭"))
+                            if (ImGui.MenuItem("Close"))
                             {
                                 this.IsOpen = false;
                             }
@@ -217,13 +264,14 @@ public class CompendiumListWindow : CompendiumWindow
                     var groupings = _compendiumType.GetGroupings();
                     if (groupings != null)
                     {
-                        using (var groupingMenu = ImRaii.Menu("分组方式"))
+                        using (var groupingMenu = ImRaii.Menu("Group By"))
                         {
                             if (groupingMenu)
                             {
-                                if (ImGui.MenuItem("无", _compendiumGrouping == null))
+                                if (ImGui.MenuItem("None", _compendiumGrouping == null))
                                 {
                                     _compendiumGrouping = null;
+                                    _lastFollowedGroup = null;
                                     _table.Value.ClearGrouping();
                                 }
                                 foreach (var grouping in groupings)
@@ -232,6 +280,7 @@ public class CompendiumListWindow : CompendiumWindow
                                     {
                                         _compendiumGrouping = grouping;
                                         _compendiumTabs = null;
+                                        _lastFollowedGroup = null;
                                         SetSavedGrouping(grouping.Key);
                                     }
                                 }
@@ -239,7 +288,9 @@ public class CompendiumListWindow : CompendiumWindow
                         }
                     }
 
-                    using (var menu = ImRaii.Menu("窗口"))
+                    DrawCurrentGroupMenu();
+
+                    using (var menu = ImRaii.Menu("Windows"))
                     {
                         if (menu)
                         {
@@ -253,7 +304,7 @@ public class CompendiumListWindow : CompendiumWindow
                         }
                     }
 
-                    using (var menu = ImRaii.Menu("图鉴"))
+                    using (var menu = ImRaii.Menu("Compendium"))
                     {
                         if (menu)
                         {
@@ -271,13 +322,65 @@ public class CompendiumListWindow : CompendiumWindow
                     {
                         using (ImRaii.Tooltip())
                         {
-                            ImGui.Text("图鉴是开发中的功能，敬请期待更多内容！");
+                            ImGui.Text("Compendium is a WIP feature, expect more here soon!");
                         }
                     }
 
                 }
             }
         }
+
+    private void DrawCurrentGroupMenu()
+    {
+        var grouping = _compendiumGrouping;
+        if (grouping?.CurrentGroupFunc == null)
+        {
+            return;
+        }
+
+        var label = grouping.CurrentGroupLabel ?? "Current " + grouping.Name;
+        using var menu = ImRaii.Menu(label);
+        if (!menu)
+        {
+            return;
+        }
+
+        var currentGroup = grouping.CurrentGroupFunc();
+        var canShow = currentGroup != null && HasTab(currentGroup);
+        using (ImRaii.Disabled(!canShow))
+        {
+            if (ImGui.MenuItem("Show " + label) && currentGroup != null)
+            {
+                _pendingTab = currentGroup;
+            }
+        }
+
+        if (!canShow && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        {
+            using (ImRaii.Tooltip())
+            {
+                ImGui.TextUnformatted(currentGroup == null
+                    ? "You are not in a " + grouping.Name.ToLower() + " this list can show."
+                    : "There are no " + _compendiumType.Plural.ToLower() + " recorded in " + (grouping.GroupMapping?.Invoke(currentGroup) ?? currentGroup.ToString()) + ".");
+            }
+        }
+
+        var follow = IsFollowingCurrentGroup(grouping);
+        if (ImGui.MenuItem("Follow " + label, "", follow))
+        {
+            SetFollowingCurrentGroup(grouping, !follow);
+
+            _lastFollowedGroup = null;
+        }
+
+        if (ImGui.IsItemHovered())
+        {
+            using (ImRaii.Tooltip())
+            {
+                ImGui.TextUnformatted("When " + label.ToLower() + " changes, open its tab.");
+            }
+        }
+    }
 
     public override void Invalidate()
     {
@@ -286,7 +389,7 @@ public class CompendiumListWindow : CompendiumWindow
 
     public override FilterConfiguration? SelectedConfiguration => null;
     public override string GenericKey => CompendiumType.Plural.ToLower();
-    public override string GenericName => CompendiumType.Plural + " 窗口";
+    public override string GenericName => CompendiumType.Plural + " Window";
     public override bool DestroyOnClose => true;
     public override bool SaveState => false;
     public override Vector2? DefaultSize => new Vector2(800, 500);

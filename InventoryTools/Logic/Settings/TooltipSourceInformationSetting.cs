@@ -12,7 +12,6 @@ using InventoryTools.Logic.Settings.Abstract.Generic;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
 using OtterGui;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
@@ -34,25 +33,23 @@ public enum TooltipSourceModifier
 
 public class TooltipSourceInformationEnabledSetting : GenericBooleanSetting
 {
-    public TooltipSourceInformationEnabledSetting(ILogger<TooltipSourceInformationEnabledSetting> logger, ImGuiService imGuiService) : base("TooltipSourceInformationEnabled", "启用来源信息", "悬浮提示中是否显示来源信息？例如物品可通过制作、商店、怪物等获取", false, SettingCategory.ToolTips, SettingSubCategory.SourceInformation, "1.11.0.11", logger, imGuiService)
+    public TooltipSourceInformationEnabledSetting(ILogger<TooltipSourceInformationEnabledSetting> logger, ImGuiService imGuiService) : base("TooltipSourceInformationEnabled", "Source Information Enabled", "Should source information be shown in the tooltip? For example that an item can be sourced via crafting, shops, monsters etc", true, "1.11.0.11", logger, imGuiService)
     {
     }
 
-    public override string WizardName { get; } = "显示来源信息";
-    public override uint? Order { get; } = 0;
+    public override string WizardName { get; } = "Show Source Information";
 }
 
 public class TooltipSourceInformationModifierSetting : GenericEnumChoiceSetting<TooltipSourceModifier>
 {
-    public TooltipSourceInformationModifierSetting(ILogger<TooltipSourceInformationModifierSetting> logger, ImGuiService imGuiService) : base("TooltipSourceInformationModifier", "来源信息修饰键", "是否仅在按下修饰键时显示悬浮提示？", TooltipSourceModifier.Always, new()
+    public TooltipSourceInformationModifierSetting(ILogger<TooltipSourceInformationModifierSetting> logger, ImGuiService imGuiService) : base("TooltipSourceInformationModifier", "Source Information Modifier Key", "Should the tooltip only be shown if a modifier key is pressed?", TooltipSourceModifier.Always, new()
     {
         {TooltipSourceModifier.Always, "Always"},
         {TooltipSourceModifier.Control, "Control"},
         {TooltipSourceModifier.Shift, "Shift"},
-    }, SettingCategory.ToolTips, SettingSubCategory.SourceInformation, "1.11.0.11", logger, imGuiService)
+    }, "1.11.0.11", logger, imGuiService)
     {
     }
-    public override uint? Order { get; } = 2;
 }
 
 public class TooltipSourceInformationSetting : Setting<Dictionary<ItemInfoType, TooltipSourceSetting>>
@@ -83,7 +80,7 @@ public class TooltipSourceInformationSetting : Setting<Dictionary<ItemInfoType, 
 
     public override void Draw(InventoryToolsConfiguration configuration, string? customName, bool? disableReset, bool? disableColouring)
     {
-        ImGui.LabelText("##" + Key + "标签", customName ?? Name);
+        ImGui.LabelText("##" + Key + "Label", customName ?? Name);
 
         using (var table = ImRaii.Table("SourceConfiguration", 4, ImGuiTableFlags.SizingFixedFit))
         {
@@ -119,10 +116,10 @@ public class TooltipSourceInformationSetting : Setting<Dictionary<ItemInfoType, 
                 }
 
 
-                ImGui.TableSetupColumn("设置", ImGuiTableColumnFlags.NoHeaderLabel);
-                ImGui.TableSetupColumn("名称");
-                ImGui.TableSetupColumn("显示");
-                ImGui.TableSetupColumn("分组模式");
+                ImGui.TableSetupColumn("Settings", ImGuiTableColumnFlags.NoHeaderLabel);
+                ImGui.TableSetupColumn("Name");
+                ImGui.TableSetupColumn("Show");
+                ImGui.TableSetupColumn("Group Mode");
 
                 ImGui.TableHeadersRow();
 
@@ -274,14 +271,10 @@ public class TooltipSourceInformationSetting : Setting<Dictionary<ItemInfoType, 
     }
 
     public override string Key { get; set; } = "TooltipSourceInformation";
-    public override string Name { get; set; } = "来源信息设置";
-
-    public override uint? Order { get; } = 3;
+    public override string Name { get; set; } = "Source Information Configuration";
 
     public override string HelpText { get; set; } =
-        "启用来源信息悬浮提示后，各种来源应如何排序/显示等？";
+        "If the source information tooltip is enabled, how should the various sources be ordered/displayed/etc?";
 
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.ToolTips;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.SourceInformation;
     public override string Version { get; } = "1.11.0.11";
 }

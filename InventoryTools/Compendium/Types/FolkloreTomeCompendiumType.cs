@@ -17,7 +17,6 @@ using InventoryTools.Compendium.Types.Extra;
 using InventoryTools.Ui;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Compendium.Types;
 
@@ -56,9 +55,9 @@ public class FolkloreTomeCompendiumType : CompendiumType<FolkloreTome>
         _staticIcon = new Lazy<(string?, uint?)>(BuildStaticIcon, LazyThreadSafetyMode.ExecutionAndPublication);
     }
 
-    public override string Singular => "传承录";
-    public override string Plural => "传承录";
-    public override string Description => "阅读后解锁隐藏采集点的传承录。";
+    public override string Singular => "Folklore Tome";
+    public override string Plural => "Folklore Tomes";
+    public override string Description => "Folklore tomes unlock hidden gathering nodes.";
     public override string Key => "folklore_tomes";
     public override (string?, uint?) Icon => _staticIcon.Value;
 
@@ -143,7 +142,7 @@ public class FolkloreTomeCompendiumType : CompendiumType<FolkloreTome>
         {
             Key = "icon",
             Name = "##Icon",
-            HelpText = "该传承录的图标",
+            HelpText = "The icon of the folklore tome",
             Version = "15.0.6",
             ValueSelector = GetIcon,
             CompendiumType = this,
@@ -152,48 +151,48 @@ public class FolkloreTomeCompendiumType : CompendiumType<FolkloreTome>
         builder.AddStringColumn(new()
         {
             Key = "name",
-            Name = "名称",
-            HelpText = "该传承录的名称",
+            Name = "Name",
+            HelpText = "The name of the folklore tome",
             Version = "15.0.6",
             ValueSelector = GetName,
         });
         builder.AddStringColumn(new()
         {
             Key = "gathering_types",
-            Name = "采集类型",
-            HelpText = "该传承录解锁的采集类型",
+            Name = "Gathering Types",
+            HelpText = "The gathering types unlocked by this tome",
             Version = "15.0.6",
             ValueSelector = row => FormatGatheringTypes(row),
         });
         builder.AddStringColumn(new()
         {
             Key = "class_job",
-            Name = "职业",
-            HelpText = "该传承录适用的职业",
+            Name = "Class/Job",
+            HelpText = "The classes or jobs this tome applies to",
             Version = "15.0.6",
             ValueSelector = row => FormatClassJobs(row),
         });
         builder.AddStringColumn(new()
         {
             Key = "unlock_quest",
-            Name = "解锁任务",
-            HelpText = "解锁该传承录所需的任务",
+            Name = "Unlock Quest",
+            HelpText = "The quest required to unlock this tome",
             Version = "15.0.6",
             ValueSelector = row => row.UnlockQuest?.ValueNullable?.Name.ToImGuiString() ?? "",
         });
         builder.AddBooleanColumn(new()
         {
             Key = "unlocked",
-            Name = "已解锁？",
-            HelpText = "玩家是否已解锁该传承录？",
+            Name = "Unlocked?",
+            HelpText = "Has the player unlocked this folklore tome?",
             Version = "15.0.6",
             ValueSelector = row => _unlockState.IsItemUnlocked(row.TomeItem!.Value.Value),
         });
         builder.AddItemColumn(new()
         {
             Key = "tome_item",
-            Name = "传承录",
-            HelpText = "该传承录物品本身",
+            Name = "Tome Item",
+            HelpText = "The folklore tome item itself",
             Version = "15.0.6",
             ValueSelector = row => row.TomeItem?.RowId,
         });
@@ -204,19 +203,19 @@ public class FolkloreTomeCompendiumType : CompendiumType<FolkloreTome>
         viewBuilder.SetupDefaults(this, row);
 
         viewBuilder.AddTag(
-            () => _unlockState.IsItemUnlocked(row.TomeItem!.Value.Value) ? "Read" : "未阅读",
-            () => "玩家是否已阅读该传承录。",
+            () => _unlockState.IsItemUnlocked(row.TomeItem!.Value.Value) ? "Read" : "Not Read",
+            () => "Whether the player has read this folklore tome.",
             () => _unlockState.IsItemUnlocked(row.TomeItem!.Value.Value) ? Dalamud.Interface.Colors.ImGuiColors.HealerGreen : Dalamud.Interface.Colors.ImGuiColors.DalamudRed);
 
         var info = new List<(string Header, string Value, bool IsVisible)>
         {
-            ("采集类型", FormatGatheringTypes(row), row.GatheringTypes.Count > 0),
-            ("职业", FormatClassJobs(row), row.ClassJobs.Count > 0),
+            ("Gathering Types", FormatGatheringTypes(row), row.GatheringTypes.Count > 0),
+            ("Class/Job", FormatClassJobs(row), row.ClassJobs.Count > 0),
         };
         viewBuilder.AddInfoTableSection(new InfoTableSectionOptions()
         {
             SectionKey = "info",
-            SectionName = "信息",
+            SectionName = "Info",
             Items = info,
         });
 
@@ -225,7 +224,7 @@ public class FolkloreTomeCompendiumType : CompendiumType<FolkloreTome>
             viewBuilder.AddSingleRowRefSection(new SingleRowRefSectionOptions()
             {
                 SectionKey = $"class_job_{classJob.RowId}",
-                SectionName = "职业",
+                SectionName = "Class/Job",
                 RelatedRef = (RowRef)classJob,
             });
         }
@@ -235,7 +234,7 @@ public class FolkloreTomeCompendiumType : CompendiumType<FolkloreTome>
             viewBuilder.AddSingleRowRefSection(new SingleRowRefSectionOptions()
             {
                 SectionKey = "tome_item",
-                SectionName = "传承录",
+                SectionName = "Tome Item",
                 RelatedRef = (RowRef)row.TomeItem.Value,
             });
 
@@ -243,7 +242,7 @@ public class FolkloreTomeCompendiumType : CompendiumType<FolkloreTome>
             viewBuilder.AddItemSourcesSection(new ItemSourcesSectionOptions()
             {
                 SectionKey = "tome_item_sources",
-                SectionName = "传承录来源",
+                SectionName = "Tome Item Sources",
                 Sources = itemSources ?? [],
                 SourceType = SourceType.Source,
             });
@@ -256,7 +255,7 @@ public class FolkloreTomeCompendiumType : CompendiumType<FolkloreTome>
         viewBuilder.AddItemListSection(new ItemListSectionOptions()
         {
             SectionKey = "unlocked_items",
-            SectionName = "解锁的物品",
+            SectionName = "Items Unlocked",
             Items = unlockedItems.Select(i => new ItemInfo(i)),
         });
 
@@ -265,7 +264,7 @@ public class FolkloreTomeCompendiumType : CompendiumType<FolkloreTome>
             viewBuilder.AddSingleRowRefSection(new SingleRowRefSectionOptions()
             {
                 SectionKey = "unlock_quest",
-                SectionName = "解锁任务",
+                SectionName = "Unlock Quest",
                 RelatedRef = (RowRef)row.UnlockQuest.Value,
             });
         }

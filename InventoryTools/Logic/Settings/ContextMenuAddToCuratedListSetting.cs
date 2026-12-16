@@ -13,8 +13,6 @@ public class ContextMenuAddToCuratedListSetting : GenericBooleanSetting
         "快捷菜单 - 添加到精选列表",
         "是否添加子菜单以将物品添加到精选列表？",
         false,
-        SettingCategory.ContextMenu,
-        SettingSubCategory.General,
         "1.7.0.21",
         logger,
         imGuiService)

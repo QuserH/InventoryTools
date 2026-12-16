@@ -8,6 +8,8 @@ namespace InventoryTools.Logic.WizardSettings;
 
 public class CraftNotificationsReportToChatSetting : GenericBooleanSetting
 {
+    public override bool AppearsInConfigWindow => false;
+
     private bool _shouldAdd;
 
     public CraftNotificationsReportToChatSetting(ILogger<CraftNotificationsReportToChatSetting> logger,
@@ -15,8 +17,6 @@ public class CraftNotificationsReportToChatSetting : GenericBooleanSetting
         "将获取报告到聊天频道",
         "获取属于制作列表的物品时，将进度输出到聊天频道。制作列表必须启用才会通知。",
         true,
-        SettingCategory.None,
-        SettingSubCategory.None,
         "15.0.8",
         logger,
         imGuiService)

@@ -1,7 +1,6 @@
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings
 {
@@ -19,13 +18,11 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "ShowFiltersTab";
-        public override string Name { get; set; } = "显示全部列表标签页？";
+        public override string Name { get; set; } = "Show 'All Lists' Tab?";
 
         public override string HelpText { get; set; } =
-            "主窗口是否显示名为全部列表的标签页，将所有可用列表集中到一个标签页？";
-
-        public override SettingCategory SettingCategory { get; set; } = SettingCategory.Windows;
-        public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.General;
+            "Should the main window show the tab called 'All Lists' containing all available lists in one tab?";
+        
         public override string Version => "1.7.0.0";
 
         public ShowFiltersTabSetting(ILogger<ShowFiltersTabSetting> logger, ImGuiService imGuiService) : base(logger, imGuiService)

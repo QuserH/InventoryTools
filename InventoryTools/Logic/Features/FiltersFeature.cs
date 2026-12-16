@@ -1,39 +1,36 @@
 using System.Collections.Generic;
 using System.Linq;
-using Autofac;
+using InventoryTools.Logic.Settings;
 using InventoryTools.Logic.Settings.Abstract;
-using InventoryTools.Localization;
+using InventoryTools.Ui.Config;
+using InventoryTools.Ui.Config.Layouts;
 
 namespace InventoryTools.Logic.Features;
 
 public class FiltersFeature : Feature
 {
-    public FiltersFeature(IEnumerable<ISetting> settings) : base(new[]
-        {
-            typeof(SampleFilter100GillOrLess),
-            typeof(SampleFilterDuplicateItems),
-            typeof(SampleFilterMaterialCleanup),
-        },
-        settings)
+    public FiltersFeature(IEnumerable<ISetting> settings) : base(settings)
     {
     }
 
-    public override string Name { get; } = "示例物品列表";
-    public override string Description { get; } = "选择默认安装的示例物品列表。这些是亚拉戈工具箱中可创建的列表类型的良好示例。";
+    public override PageLayout Build()
+    {
+        return Page("feature/sample-lists", "Sample Lists",
+            Paragraph("These lists show you what the plugin can do. If you select them, they'll be installed once you complete the wizard."),
+            Setting<SampleFilter100GillOrLess>("Items worth 100 gil or less"),
+            Setting<SampleFilterDuplicateItems>("Duplicate items in your inventory"),
+            Setting<SampleFilterMaterialCleanup>("Crafting materials to move to storage")
+        );
+    }
 
     public override void OnFinish()
     {
         foreach (var setting in RelatedSettings.Select(c => c as ISampleFilter))
         {
-            if (setting != null && setting.ShouldAdd)
+            if (setting is { ShouldAdd: true })
             {
                 setting.AddFilter();
             }
         }
     }
-
 }
-
-//Need to add in hide category or make category optional/null
-//Need to add in put in armoire/glamour sample
-//Maybe other samples?

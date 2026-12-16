@@ -3,7 +3,6 @@ using Dalamud.Interface.Colors;
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings
 {
@@ -21,13 +20,11 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "RetainerListColour";
-        public override string Name { get; set; } = "雇员列表颜色";
+        public override string Name { get; set; } = "Retainer List Colour";
 
         public override string HelpText { get; set; } =
-            "雇员（包含筛选物品时）列表高亮的颜色。";
-
-        public override SettingCategory SettingCategory { get; set; } = SettingCategory.Highlighting;
-        public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.Colours;
+            "The color to set the retainer(when the retainer contains filtered items) list to.";
+        
         public override string Version => "1.7.0.0";
 
         public RetainerListColourSetting(ILogger<RetainerListColourSetting> logger, ImGuiService imGuiService) : base(logger, imGuiService)

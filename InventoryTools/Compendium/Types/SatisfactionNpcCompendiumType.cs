@@ -11,7 +11,6 @@ using AllaganLib.Shared.Misc;
 using InventoryTools.Compendium.Interfaces;
 using InventoryTools.Compendium.Sections.Options;
 using InventoryTools.Compendium.Services;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Compendium.Types;
 
@@ -59,7 +58,7 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
         {
             CompendiumType = this,
             Key = "custom_deliveries",
-            Name = "老主顾",
+            Name = "Custom Deliveries",
             Columns = BuiltColumns
         });
     }
@@ -71,7 +70,7 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
 
     public override string? GetSubtitle(SatisfactionNpc row)
     {
-        return string.Format("{0} 级老主顾", row.LevelUnlock);
+        return $"Level {row.LevelUnlock} Custom Delivery Client";
     }
 
     public override (string?, uint?) GetIcon(SatisfactionNpc row)
@@ -121,7 +120,7 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
         {
             Key = "icon",
             Name = "##Icon",
-            HelpText = "该 NPC 的图标",
+            HelpText = "The NPC icon",
             Version = "1.0.0",
             ValueSelector = GetIcon,
             CompendiumType = this,
@@ -132,7 +131,7 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
         {
             Key = "name",
             Name = "NPC",
-            HelpText = "该 NPC 的名称",
+            HelpText = "The NPC name",
             Version = "1.0.0",
             ValueSelector = GetName
         });
@@ -140,8 +139,8 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
         builder.AddStringColumn(new()
         {
             Key = "level",
-            Name = "等级",
-            HelpText = "解锁等级",
+            Name = "Level",
+            HelpText = "Unlock level",
             Version = "1.0.0",
             ValueSelector = row => row.LevelUnlock.ToString()
         });
@@ -149,8 +148,8 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
         builder.AddStringColumn(new()
         {
             Key = "deliveries",
-            Name = "每周交付次数",
-            HelpText = "每周最大交付次数",
+            Name = "Deliveries / Week",
+            HelpText = "Max weekly deliveries",
             Version = "1.0.0",
             ValueSelector = row => row.DeliveriesPerWeek.ToString()
         });
@@ -158,8 +157,8 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
         builder.AddStringColumn(new()
         {
             Key = "unlock_quest",
-            Name = "解锁任务",
-            HelpText = "所需任务",
+            Name = "Unlock Quest",
+            HelpText = "Required quest",
             Version = "1.0.0",
             ValueSelector = row => row.QuestRequired.ValueNullable?.Name.ToImGuiString() ?? ""
         });
@@ -168,13 +167,13 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
     public override void BuildViewFields(CompendiumViewBuilder viewBuilder, SatisfactionNpc row)
     {
         viewBuilder.SetupDefaults(this, row);
-        viewBuilder.AddTag(() => $"{row.DeliveriesPerWeek}/week", () => "每周可向客户交付的次数。");
+        viewBuilder.AddTag(() => $"{row.DeliveriesPerWeek}/week", () => "The number of times you can deliver to the client per week.");
 
         viewBuilder.AddSingleRowRefSection(new SingleRowRefSectionOptions()
         {
             RelatedRef = (RowRef)row.QuestRequired,
             SectionKey = "unlock_quest",
-            SectionName = "解锁任务"
+            SectionName = "Unlock Quest"
         });
 
         var rankQuests = _satisfactionArbitrationSheet
@@ -189,7 +188,7 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
         {
             RelatedRefs = rankQuests,
             SectionKey = "rank_quests",
-            SectionName = "等级任务",
+            SectionName = "Rank Quests",
             HideWhenEmpty = false
         });
 
@@ -212,7 +211,7 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
             {
                 Items = supplyItems,
                 SectionKey = $"requested_items_tier_{tierNumber}",
-                SectionName = string.Format("请求物品（阶段 {0}）", tierNumber),
+                SectionName = $"Requested Items (Tier {tierNumber})",
                 HideWhenEmpty = true
             });
         }
@@ -229,7 +228,7 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
                     location
                 ),
                 SectionKey = "location",
-                SectionName = "位置"
+                SectionName = "Location"
             });
         }
 
@@ -237,7 +236,7 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
         {
             RelatedRef = (RowRef)row.Npc,
             SectionKey = "related_npc",
-            SectionName = "相关 NPC"
+            SectionName = "Related NPC"
         });
 
     }
@@ -248,7 +247,7 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
         [
             new CompendiumGrouping<SatisfactionNpc>()
             {
-                Name = "资料片",
+                Name = "Expansion",
                 Key = "expansion",
                 GroupFunc = row => row.QuestRequired.ValueNullable?.Expansion.RowId ?? 0,
                 GroupMapping = row =>
@@ -259,17 +258,17 @@ public class SatisfactionNpcCompendiumType : CompendiumType<SatisfactionNpc>
             },
             new CompendiumGrouping<SatisfactionNpc>()
             {
-                Name = "等级",
+                Name = "Level",
                 Key = "level",
                 GroupFunc = row => row.LevelUnlock,
-                GroupMapping = row => string.Format("等级 {0}", (byte)row)
+                GroupMapping = row => $"Level {(byte)row}"
             }
         ];
     }
 
-    public override string Singular => "老主顾";
-    public override string Plural => "老主顾";
-    public override string Description => "接受老主顾交付（满意度系统）的NPC。";
+    public override string Singular => "Custom Delivery";
+    public override string Plural => "Custom Deliveries";
+    public override string Description => "NPCs that accept Custom Deliveries.";
     public override string Key => "satisfaction_npc";
     public override (string?, uint?) Icon => (null, Icons.CustomDeliveriesIcon);
 }

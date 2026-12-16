@@ -27,10 +27,6 @@ public class TooltipLocationDisplayModeSetting : ChoiceSetting<TooltipLocationDi
 
     public override string HelpText { get; set; } =
         "物品位置在悬浮提示中的呈现方式。需要启用添加物品位置？。";
-
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.ToolTips;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.AddItemLocations;
-
     public override Dictionary<TooltipLocationDisplayMode, string> Choices
     {
         get

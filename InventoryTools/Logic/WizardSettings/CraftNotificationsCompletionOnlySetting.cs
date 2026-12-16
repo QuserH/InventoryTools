@@ -8,6 +8,8 @@ namespace InventoryTools.Logic.WizardSettings;
 
 public class CraftNotificationsCompletionOnlySetting : GenericBooleanSetting
 {
+    public override bool AppearsInConfigWindow => false;
+
     private bool _shouldAdd;
 
     public CraftNotificationsCompletionOnlySetting(ILogger<CraftNotificationsCompletionOnlySetting> logger,
@@ -15,8 +17,6 @@ public class CraftNotificationsCompletionOnlySetting : GenericBooleanSetting
         "仅在物品完成时报告？",
         "不报告每次获取，仅在物品达到所需数量时输出消息。制作列表必须启用才会通知。",
         false,
-        SettingCategory.None,
-        SettingSubCategory.None,
         "15.0.8",
         logger,
         imGuiService)

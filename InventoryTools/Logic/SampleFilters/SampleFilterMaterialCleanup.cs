@@ -45,6 +45,8 @@ public class SampleFilterMaterialCleanup : BooleanSetting, ISampleFilter
         _shouldAdd = newValue;
     }
 
+    public override bool AppearsInConfigWindow => false;
+
     public override string Key { get; set; } = "sample3";
     public override string Name { get; set; } = "清理素材";
     public override string HelpText { get; set; } = "查找角色背包中所有可采集物品，并尝试显示应将它们放入雇员的哪些位置。";
@@ -52,8 +54,6 @@ public class SampleFilterMaterialCleanup : BooleanSetting, ISampleFilter
     public string SampleDescription =>
         "将添加一个用于快速收纳多余素材的列表。将自动添加全部素材分类。计算物品放置位置时，会优先考虑已有物品的堆叠。";
     public SampleFilterType SampleFilterType => SampleFilterType.Sample;
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.None;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.None;
     public override string Version => "1.7.0.0";
     public bool ShouldAdd => _shouldAdd;
     public FilterConfiguration AddFilter()

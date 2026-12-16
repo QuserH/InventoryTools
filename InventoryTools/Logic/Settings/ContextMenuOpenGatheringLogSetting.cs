@@ -1,7 +1,6 @@
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
@@ -23,14 +22,12 @@ public class ContextMenuOpenGatheringLogSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "OpenGatheringLogContextMenu";
-    public override string Name { get; set; } = "快捷菜单 - 打开采集笔记";
+    public override string Name { get; set; } = "Context Menu - Open Gathering Log";
 
-    public override string WizardName { get; } = "打开采集笔记";
+    public override string WizardName { get; } = "Open Gathering Log";
 
     public override string HelpText { get; set; } =
-        "是否为可采集物品添加快捷菜单项以打开采集笔记？";
-
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.ContextMenu;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.General;
+        "Add a context menu item to open the gathering log for any item that can be gathered?";
+    
     public override string Version { get; } = "1.11.0.2";
 }

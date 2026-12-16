@@ -13,8 +13,6 @@ public class CraftOverlayRememberStateSetting : GenericBooleanSetting
         "记住状态",
         "制作悬浮窗是否应在插件重载/游戏重载之间保持打开？",
         true,
-        SettingCategory.CraftOverlay,
-        SettingSubCategory.General,
         "1.11.0.8",
         logger,
         imGuiService)

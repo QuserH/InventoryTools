@@ -8,7 +8,6 @@ using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
 using OtterGui.Raii;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
@@ -107,7 +106,7 @@ public class UseIconGroupingSetting : Setting<Dictionary<Type, bool>?>
                 if (disableReset != true && hasValueSet)
                 {
                     ImGui.SameLine();
-                    if (ImGui.Button("重置##Reset"))
+                    if (ImGui.Button("Reset##Reset"))
                     {
                         currentSettings.Remove(sourceRenderer.Key);
                         UpdateFilterConfiguration(configuration, currentSettings);
@@ -124,9 +123,7 @@ public class UseIconGroupingSetting : Setting<Dictionary<Type, bool>?>
     }
 
     public override string Key { get; set; } = "UseIconGrouping";
-    public override string Name { get; set; } = "使用来源图标分组";
-    public override string HelpText { get; set; } = "显示用途图标时如何分组？";
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.Items;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.UseGrouping;
+    public override string Name { get; set; } = "Use Acquisition Icon Grouping";
+    public override string HelpText { get; set; } = "When use acquisition icons are displayed, how should they be grouped?";
     public override string Version { get; } = "1.11.0.10";
 }

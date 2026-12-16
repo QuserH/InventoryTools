@@ -8,6 +8,8 @@ namespace InventoryTools.Logic.WizardSettings;
 
 public class CraftNotificationsPlaySoundSetting : GenericBooleanSetting
 {
+    public override bool AppearsInConfigWindow => false;
+
     private bool _shouldAdd;
 
     public CraftNotificationsPlaySoundSetting(ILogger<CraftNotificationsPlaySoundSetting> logger,
@@ -15,8 +17,6 @@ public class CraftNotificationsPlaySoundSetting : GenericBooleanSetting
         "物品完成时播放音效",
         "制作列表中的物品达到所需数量时播放音效。制作列表必须启用才会通知。",
         false,
-        SettingCategory.None,
-        SettingSubCategory.None,
         "15.0.8",
         logger,
         imGuiService)

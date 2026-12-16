@@ -1,7 +1,6 @@
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings
 {
@@ -19,13 +18,11 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "HighlightDestination";
-        public override string Name { get; set; } = "高亮目标？";
+        public override string Name { get; set; } = "Highlight Destination?";
 
         public override string HelpText { get; set; } =
-            "是否高亮物品的目标位置？可在筛选器配置中覆盖。";
-
-        public override SettingCategory SettingCategory { get; set; } = SettingCategory.Highlighting;
-        public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.General;
+            "Should the destination for items be highlighted? This can be overridden in the filter configuration.";
+        
         public override string Version => "1.7.0.0";
 
         public HighlightDestinationSetting(ILogger<HighlightDestinationSetting> logger, ImGuiService imGuiService) : base(logger, imGuiService)

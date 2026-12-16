@@ -1,7 +1,6 @@
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings
 {
@@ -26,15 +25,13 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "AutoSave";
-        public override string Name { get; set; } = "自动保存背包/配置？";
+        public override string Name { get; set; } = "Auto save inventories/configuration?";
 
-        public override string WizardName { get; } = "自动保存背包？";
+        public override string WizardName { get; } = "Auto save inventories?";
 
         public override string HelpText { get; set; } =
-            "是否按设定间隔自动保存背包/配置？插件在游戏关闭和配置修改时会保存，但崩溃时不会，此功能可缓解该问题。";
-
-        public override SettingCategory SettingCategory { get; set; } = SettingCategory.AutoSave;
-        public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.General;
+            "Should the inventories/configuration be automatically saved on a defined interval? While the plugin does save when the game is closed and when configurations are altered, it is not saved in cases of crashing so this attempts to alleviate this.";
+        
         public override string Version => "1.7.0.0";
     }
 }

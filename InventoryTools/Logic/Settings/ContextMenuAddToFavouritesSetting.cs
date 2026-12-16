@@ -13,8 +13,6 @@ public class ContextMenuAddToFavouritesSetting : GenericBooleanSetting
         "快捷菜单 - 添加/取消收藏",
         "是否添加子菜单以添加/取消物品的收藏？",
         false,
-        SettingCategory.ContextMenu,
-        SettingSubCategory.General,
         "1.13.1.9",
         logger,
         imGuiService)

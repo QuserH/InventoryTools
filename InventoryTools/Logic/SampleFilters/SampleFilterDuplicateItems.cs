@@ -43,6 +43,8 @@ public class SampleFilterDuplicateItems : BooleanSetting, ISampleFilter
         _shouldAdd = newValue;
     }
 
+    public override bool AppearsInConfigWindow => false;
+
     public override string Key { get; set; } = "sample2";
     public override string Name { get; set; } = "重复物品";
     public override string HelpText { get; set; } = "查找在雇员和角色背包中分成两堆的物品，并尝试将它们整理为单堆。这有助于确保雇员的背包尽可能紧凑。";
@@ -50,8 +52,6 @@ public class SampleFilterDuplicateItems : BooleanSetting, ISampleFilter
     public string SampleDescription =>
         "将添加一个列表，列出两组背包中出现的所有不同堆叠。可用于确保只有一名雇员持有特定类型的物品。";
     public SampleFilterType SampleFilterType => SampleFilterType.Sample;
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.None;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.None;
     public override string Version => "1.7.0.0";
     public bool ShouldAdd => _shouldAdd;
     public FilterConfiguration AddFilter()

@@ -1,22 +1,23 @@
 using System.Collections.Generic;
 using InventoryTools.Logic.Settings;
 using InventoryTools.Logic.Settings.Abstract;
-using InventoryTools.Localization;
+using InventoryTools.Ui.Config;
+using InventoryTools.Ui.Config.Layouts;
 
 namespace InventoryTools.Logic.Features;
 
 public class LayoutFeature : Feature
 {
-    public LayoutFeature(IEnumerable<ISetting> settings) : base(new[]
-        {
-            typeof(CraftWindowLayoutSetting),
-            typeof(FiltersWindowLayoutSetting),
-        },
-        settings)
+    public LayoutFeature(IEnumerable<ISetting> settings) : base(settings)
     {
     }
 
-    public override string Name { get; } = "布局";
-    public override string Description { get; } =
-        "主物品窗口和制作窗口应如何布局？以标签页还是侧边栏显示你的列表？";
+    public override PageLayout Build()
+    {
+        return Page("feature/layout", "Layout",
+            Paragraph("The items window and the craft window can show your lists as tabs along the top, or in a side bar. A side bar is better when you have many lists. Tabs are better when you have only a few."),
+            Setting<FiltersWindowLayoutSetting>("Items window"),
+            Setting<CraftWindowLayoutSetting>("Craft window")
+        );
+    }
 }

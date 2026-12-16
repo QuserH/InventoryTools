@@ -10,7 +10,6 @@ using Dalamud.Interface.Textures;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using Dalamud.Bindings.ImGui;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.ItemRenderers;
 
@@ -29,24 +28,24 @@ public abstract class ItemFieldOpCofferSourceRenderer<T> : ItemInfoRenderer<T> w
     public override Action<ItemSource> DrawTooltip => source =>
     {
         var asSource = AsSource(source);
-        ImGui.Text("掉落自" + asSource.CofferType + " 宝匣");
+        ImGui.Text("Drops from " + asSource.CofferType + " coffer");
         if (asSource.Min != null && asSource.Max != null)
         {
             ImGui.SameLine();
             if (asSource.Min == asSource.Max)
             {
-                ImGui.Text("（掉落 1）");
+                ImGui.Text("(Drops 1)");
             }
             else
             {
-                ImGui.Text("（掉落" + asSource.Min.Value + " - " + asSource.Max.Value + ")");
+                ImGui.Text("(Drops " + asSource.Min.Value + " - " + asSource.Max.Value + ")");
             }
         }
 
         if (asSource.Probability != null)
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted(string.Format("{0}%", asSource.Probability.Value));
+            ImGui.TextUnformatted($"{asSource.Probability.Value}%");
         }
     };
 
@@ -57,7 +56,7 @@ public abstract class ItemFieldOpCofferSourceRenderer<T> : ItemInfoRenderer<T> w
     public override Func<ItemSource, string> GetDescription => source =>
     {
         var asSource = AsSource(source);
-        return asSource.CofferType + " 宝匣";
+        return asSource.CofferType + " coffer";
     };
 }
 
@@ -70,8 +69,8 @@ public class ItemPagosTreasureSourceRenderer : ItemFieldOpCofferSourceRenderer<I
     {
     }
 
-    public override string SingularName => "禁地优雷卡·恒冰之地（寻宝宝箱）";
-    public override string HelpText => "该物品是否从恒冰之地宝箱中掉落？";
+    public override string SingularName => "Eureka Pagos (Treasure Coffer)";
+    public override string HelpText => "Does this item drop from a pagos treasure coffer?";
 }
 
 public class ItemPyrosTreasureSourceRenderer : ItemFieldOpCofferSourceRenderer<ItemPyrosTreasureCofferSource>
@@ -83,8 +82,8 @@ public class ItemPyrosTreasureSourceRenderer : ItemFieldOpCofferSourceRenderer<I
     {
     }
 
-    public override string SingularName => "禁地优雷卡·涌火之地（寻宝宝箱）";
-    public override string HelpText => "该物品是否从涌火之地宝箱中掉落？";
+    public override string SingularName => "Eureka Pyros (Treasure Coffer)";
+    public override string HelpText => "Does this item drop from a pyros treasure coffer?";
 }
 
 public class ItemHydatosTreasureSourceRenderer : ItemFieldOpCofferSourceRenderer<ItemHydatosTreasureCofferSource>
@@ -96,8 +95,8 @@ public class ItemHydatosTreasureSourceRenderer : ItemFieldOpCofferSourceRenderer
     {
     }
 
-    public override string SingularName => "禁地优雷卡·丰水之地（寻宝宝箱）";
-    public override string HelpText => "该物品是否从丰水之地宝箱中掉落？";
+    public override string SingularName => "Eureka Hydatos (Treasure Coffer)";
+    public override string HelpText => "Does this item drop from a hydatos treasure coffer?";
 }
 
 public class ItemOccultTreasureSourceRenderer : ItemFieldOpCofferSourceRenderer<ItemOccultTreasureCofferSource>
@@ -109,8 +108,8 @@ public class ItemOccultTreasureSourceRenderer : ItemFieldOpCofferSourceRenderer<
     {
     }
 
-    public override string SingularName => "秘隐新月（寻宝宝箱）";
-    public override string HelpText => "该物品是否从晦月秘宝箱中掉落？";
+    public override string SingularName => "Occult Crescent - South Horn (Treasure Coffer)";
+    public override string HelpText => "Does this item drop from a treasure coffer in the South Horn of the Occult Crescent?";
 }
 
 public class ItemOccultPotSourceRenderer : ItemFieldOpCofferSourceRenderer<ItemOccultPotSource>
@@ -122,8 +121,8 @@ public class ItemOccultPotSourceRenderer : ItemFieldOpCofferSourceRenderer<ItemO
     {
     }
 
-    public override string SingularName => "秘隐新月（陶罐）";
-    public override string HelpText => "该物品是否从晦月秘罐中掉落？";
+    public override string SingularName => "Occult Crescent - South Horn (Pot)";
+    public override string HelpText => "Does this item drop from a pot in the South Horn of the Occult Crescent?";
 }
 
 public class ItemOccultGoldenCofferSourceRenderer : ItemFieldOpCofferSourceRenderer<ItemOccultGoldenCofferSource>
@@ -135,6 +134,45 @@ public class ItemOccultGoldenCofferSourceRenderer : ItemFieldOpCofferSourceRende
     {
     }
 
-    public override string SingularName => "秘隐新月（金色宝箱）";
-    public override string HelpText => "该物品是否从晦月秘黄金宝箱中掉落？";
+    public override string SingularName => "Occult Crescent - South Horn (Golden Coffer)";
+    public override string HelpText => "Does this item drop from a golden coffer in the South Horn of the Occult Crescent?";
+}
+
+public class ItemOccultNorthHornTreasureSourceRenderer : ItemFieldOpCofferSourceRenderer<ItemOccultNorthHornTreasureCofferSource>
+{
+    public override IReadOnlyList<ItemInfoRenderCategory>? Categories { get; } =
+        [ItemInfoRenderCategory.FieldOperation, ItemInfoRenderCategory.OccultCrescent];
+
+    public ItemOccultNorthHornTreasureSourceRenderer(ItemSheet itemSheet, MapSheet mapSheet, ITextureProvider textureProvider, IDalamudPluginInterface pluginInterface) : base(itemSheet, mapSheet, textureProvider, pluginInterface, ItemInfoType.OccultNorthHornTreasure)
+    {
+    }
+
+    public override string SingularName => "Occult Crescent - North Horn (Treasure Coffer)";
+    public override string HelpText => "Does this item drop from a treasure coffer in the North Horn of the Occult Crescent?";
+}
+
+public class ItemOccultNorthHornPotSourceRenderer : ItemFieldOpCofferSourceRenderer<ItemOccultNorthHornPotSource>
+{
+    public override IReadOnlyList<ItemInfoRenderCategory>? Categories { get; } =
+        [ItemInfoRenderCategory.FieldOperation, ItemInfoRenderCategory.OccultCrescent];
+
+    public ItemOccultNorthHornPotSourceRenderer(ItemSheet itemSheet, MapSheet mapSheet, ITextureProvider textureProvider, IDalamudPluginInterface pluginInterface) : base(itemSheet, mapSheet, textureProvider, pluginInterface, ItemInfoType.OccultNorthHornPot)
+    {
+    }
+
+    public override string SingularName => "Occult Crescent - North Horn (Pot)";
+    public override string HelpText => "Does this item drop from a pot in the North Horn of the Occult Crescent?";
+}
+
+public class ItemOccultNorthHornGoldenCofferSourceRenderer : ItemFieldOpCofferSourceRenderer<ItemOccultNorthHornGoldenCofferSource>
+{
+    public override IReadOnlyList<ItemInfoRenderCategory>? Categories { get; } =
+        [ItemInfoRenderCategory.FieldOperation, ItemInfoRenderCategory.OccultCrescent];
+
+    public ItemOccultNorthHornGoldenCofferSourceRenderer(ItemSheet itemSheet, MapSheet mapSheet, ITextureProvider textureProvider, IDalamudPluginInterface pluginInterface) : base(itemSheet, mapSheet, textureProvider, pluginInterface, ItemInfoType.OccultNorthHornGoldenCoffer)
+    {
+    }
+
+    public override string SingularName => "Occult Crescent - North Horn (Golden Coffer)";
+    public override string HelpText => "Does this item drop from a golden coffer in the North Horn of the Occult Crescent?";
 }

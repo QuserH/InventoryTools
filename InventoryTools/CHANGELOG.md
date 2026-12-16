@@ -3,10 +3,75 @@
 All notable changes to this project will be documented in this file.
 
 The log versioning the plugin versioning will not match as 1.0.0.0 technically does not match semantic versioning but the headache of trying to change this would be too much.
-Instead the changelog reader and automation surrounding plugin PRs will add the 1. back in 
+Instead the changelog reader and automation surrounding plugin PRs will add the 1. back in
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.html).
+
+## [15.1.1] - 2026-11-12
+
+### Added
+- Added a Locations column to the Mobs compendium, click a flag to link the spawn location in chat or right click it to teleport
+- Added a "Hunt Mark?" column to the Mobs compendium
+- When the Mobs compendium is grouped by zone, a Current Zone menu can open the tab for the zone you are in, or follow you as you change zones
+
+### Fixed
+- Map links printed to chat from the compendium were showing the wrong name
+
+## [15.1.0] - 2026-11-08
+
+### Added
+- Added a Mobs compendium that replaces the old mobs window
+- Added a Coffers compendium that shows what each coffer, card pack and similar container can give
+- Added a Familiars compendium for beastmaster familiars, with the family, location, skills, unlock item and where to get the unlock item
+- Added Beastmaster Familiar's as a use
+- Occult Crescent coffer and pot sources are now split into South Horn and North Horn
+- Added a delete button to the Characters and Retainers page, with a confirmation popup
+- The Items window now shows a warning icon when Universalis requests fail or when you send too many requests
+
+### Changed
+- Luminasupplemental data update
+
+### Fixed
+- The hunt rank shown for mobs was often wrong or missing
+- Oizys and Auxesia loot were not shown as item sources
+- Many mobs were missing spawn locations
+
+## [15.0.13] - 2026-09-13
+
+### Changed
+- Data update for 7.56
+
+### Fixed
+- Stop potential boot issues on slow PCs
+- Fixed error when viewing BST in compendium
+
+## [15.0.12] - 2026-08-31
+
+### Added
+- Added a tooltip that lists which of your curated lists contain the hovered item
+- Added IPC `AllaganTools.ItemCountOwnedByCategory` which counts an item across a character and its retainers in a single call, scoped by inventory category with the option to include/exclude shared storage(free companies/housing)
+- Added IPC `AllaganTools.GetItemCountsByCharacter` which returns the same count broken down per character, retainer, free company and house
+
+### Fixed
+- Certain items that can be collectable were not showing up in the retrieval list in craft lists
+- IPC `AllaganTools.GetCharacterItems` and `AllaganTools.GetCharacterItemsByType` were throwing an exception when given a character with no loaded inventory, now return an empty array
+
+## [15.0.11] - 2026-08-30
+
+### Changed
+- Added configuration window setting search
+- Reworked configuration/wizard settings pages
+- Wizard now has an introduction explaining key plugin concepts
+- Changed the defaults for certain settings
+
+## [15.0.10] - 2026-08-08
+
+### Fixed
+- Updated sig for 7.55
+
+### Changed
+- Lumina Supplemental data update for 7.55
 
 ## [15.0.9] - 2026-06-14
 

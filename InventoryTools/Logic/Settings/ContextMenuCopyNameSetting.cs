@@ -13,8 +13,6 @@ public class ContextMenuCopyNameSetting : GenericBooleanSetting
         "快捷菜单 - 复制名称",
         "将物品名称复制到剪贴板。",
         false,
-        SettingCategory.ContextMenu,
-        SettingSubCategory.General,
         "15.0.6",
         logger,
         imGuiService)

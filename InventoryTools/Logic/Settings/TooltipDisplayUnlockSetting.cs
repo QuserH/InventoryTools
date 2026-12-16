@@ -1,7 +1,6 @@
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
@@ -23,11 +22,7 @@ public class TooltipDisplayUnlockSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "TooltipDisplayUnlockSetting";
-    public override string Name { get; set; } = "添加解锁状态";
-    public override string HelpText { get; set; } = "若物品可解锁/获得，显示你的角色是否已解锁/获得该物品。可在设置窗口中配置显示特定角色。";
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.ToolTips;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.ItemUnlockStatus;
+    public override string Name { get; set; } = "Add Item Unlock Status";
+    public override string HelpText { get; set; } = "If an item can be unlocked/acquired, shows if your characters have unlocked/acquired said item. Can be configured to show specific characters inside the configuration window.";
     public override string Version { get; } = "1.11.0.4";
-
-    public override uint? Order => 0;
 }

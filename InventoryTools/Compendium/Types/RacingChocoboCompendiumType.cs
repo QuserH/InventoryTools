@@ -9,7 +9,6 @@ using InventoryTools.Compendium.Services;
 using InventoryTools.Ui;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Compendium.Types;
 
@@ -27,9 +26,9 @@ public class RacingChocoboItemCompendiumType : CompendiumType<RacingChocoboItem>
         _racingChocoboItemSheet = racingChocoboItemSheet;
     }
 
-    public override string Singular => "竞速陆行鸟物品";
-    public override string Plural => "竞速陆行鸟物品";
-    public override string Description => "用于竞速陆行鸟训练和培育的物品。";
+    public override string Singular => "Racing Chocobo Item";
+    public override string Plural => "Racing Chocobo Items";
+    public override string Description => "Items for Racing Chocobo training and breeding.";
     public override string Key => "racingChocoboItems";
 
     public override (string?, uint?) Icon => (null, 72);
@@ -90,7 +89,7 @@ public class RacingChocoboItemCompendiumType : CompendiumType<RacingChocoboItem>
         {
             Key = "icon",
             Name = "##Icon",
-            HelpText = "物品图标",
+            HelpText = "Item icon",
             Version = "1.0",
             ValueSelector = row => row.Item.RowId,
         });
@@ -98,27 +97,27 @@ public class RacingChocoboItemCompendiumType : CompendiumType<RacingChocoboItem>
         builder.AddStringColumn(new()
         {
             Key = "name",
-            Name = "名称",
+            Name = "Name",
             Version = "1.0",
-            HelpText = "物品的名称",
+            HelpText = "The name of the item",
             ValueSelector = r => r.Item.ValueNullable?.Name.ToImGuiString()
         });
 
         builder.AddStringColumn(new()
         {
             Key = "category",
-            Name = "分类",
+            Name = "Category",
             Version = "1.0",
-            HelpText = "物品的分类",
+            HelpText = "The category of the item",
             ValueSelector = r => GetCategoryName(r.Category)
         });
 
         builder.AddIntegerColumn(new()
         {
             Key = "rank",
-            Name = "等级",
+            Name = "Rank",
             Version = "1.0",
-            HelpText = "物品的等级",
+            HelpText = "The rank of the item",
             ValueSelector = r => r.Unknown1.ToString()
         });
     }
@@ -130,19 +129,19 @@ public class RacingChocoboItemCompendiumType : CompendiumType<RacingChocoboItem>
     {
         var item = row.Item.ValueNullable;
 
-        viewBuilder.Title = item?.Name.ToImGuiString() ?? "未知";
+        viewBuilder.Title = item?.Name.ToImGuiString() ?? "Unknown";
         viewBuilder.Subtitle = GetCategoryName(row.Category);
         viewBuilder.Icon = item?.Icon ?? 0;
 
         viewBuilder.AddInfoTableSection(new()
         {
             SectionKey = "info",
-            SectionName = "信息",
+            SectionName = "Info",
             Items =
             [
-                ("分类", GetCategoryName(row.Category), true),
-                ("等级", row.Unknown1.ToString(), true),
-                ("物品 ID", row.Item.RowId.ToString(), true),
+                ("Category", GetCategoryName(row.Category), true),
+                ("Rank", row.Unknown1.ToString(), true),
+                ("Item ID", row.Item.RowId.ToString(), true),
             ]
         });
     }
@@ -159,7 +158,7 @@ public class RacingChocoboItemCompendiumType : CompendiumType<RacingChocoboItem>
             new CompendiumGrouping<RacingChocoboItem>()
             {
                 Key = "category",
-                Name = "分类",
+                Name = "Category",
                 GroupFunc = r => r.Category,
                 GroupMapping = r => GetCategoryName((byte)r)
             }
@@ -172,14 +171,14 @@ public class RacingChocoboItemCompendiumType : CompendiumType<RacingChocoboItem>
     {
         return category switch
         {
-            1 => "骑乘许可证明",
-            2 => "注册表",
-            3 => "退役注册表",
-            4 => "骑乘许可表",
-            5 => "饲料袋",
-            6 => "训练手册",
-            7 => "能力重置药",
-            _ => "未知"
+            1 => "Proof of Coverings",
+            2 => "Registration Forms",
+            3 => "Retired Registration Forms",
+            4 => "Covering Permission Forms",
+            5 => "Sack of Feeds",
+            6 => "Training Manuals",
+            7 => "Ability Reset Tonics",
+            _ => "Unknown"
         };
     }
 }

@@ -1,7 +1,6 @@
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
@@ -19,14 +18,12 @@ public class HistoryEnabledSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "HistoryEnabled";
-    public override string Name { get; set; } = "启用历史追踪？";
-    public override string WizardName { get; } = "追踪物品历史？";
+    public override string Name { get; set; } = "Enable History Tracking?";
+    public override string WizardName { get; } = "Track Item History?";
 
     public override string HelpText { get; set; } =
-        "亚拉戈工具箱是否尝试追踪背包中物品的移动、添加和移除？";
-
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.History;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.General;
+        "Should Allagan Tools attempt to track the movement, addition and removal of items in your inventories?";
+    
     public override string Version => "1.7.0.0";
 
     public HistoryEnabledSetting(ILogger<HistoryEnabledSetting> logger, ImGuiService imGuiService) : base(logger, imGuiService)

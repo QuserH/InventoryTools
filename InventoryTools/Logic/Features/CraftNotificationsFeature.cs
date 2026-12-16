@@ -4,7 +4,8 @@ using InventoryTools.Logic.Filters;
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Logic.WizardSettings;
 using InventoryTools.Services.Interfaces;
-using InventoryTools.Localization;
+using InventoryTools.Ui.Config;
+using InventoryTools.Ui.Config.Layouts;
 
 namespace InventoryTools.Logic.Features;
 
@@ -27,12 +28,7 @@ public class CraftNotificationsFeature : Feature
         CraftReportPlaySoundFilter playSoundFilter,
         CraftReportCompletionOnlyFilter completionOnlyFilter,
         IListService listService,
-        InventoryToolsConfiguration configuration) : base([
-            typeof(CraftNotificationsReportToChatSetting),
-            typeof(CraftNotificationsPlaySoundSetting),
-            typeof(CraftNotificationsCompletionOnlySetting)
-        ],
-        settings)
+        InventoryToolsConfiguration configuration) : base(settings)
     {
         _reportToChatSetting = reportToChatSetting;
         _playSoundSetting = playSoundSetting;
@@ -44,10 +40,16 @@ public class CraftNotificationsFeature : Feature
         _configuration = configuration;
     }
 
-    public override string Name => "制作通知";
-
-    public override string Description =>
-        "配置亚拉戈工具箱在获取制作列表物品时如何通知你。默认制作列表和现有制作列表将应用这些通知设置。通知仅在制作列表启用时发生。可通过编辑各列表或默认制作列表的设置进一步配置此功能。";
+    public override PageLayout Build()
+    {
+        return Page("feature/craft-notifications", "Craft Notifications",
+            Paragraph("The plugin can tell you about your progress as you collect the items for a craft list. These notifications occur only while a craft list is active."),
+            Setting<CraftNotificationsReportToChatSetting>("Report progress to the chat window"),
+            Setting<CraftNotificationsPlaySoundSetting>("Play a sound when an item is complete"),
+            Setting<CraftNotificationsCompletionOnlySetting>("Report only completed items, not each item that you collect"),
+            Paragraph("When you complete the wizard, the plugin applies these settings to your craft lists and to the default craft list. Each list then keeps its own copy, which you can change in the settings for that list.")
+        );
+    }
 
     public override void OnFinish()
     {
@@ -59,7 +61,10 @@ public class CraftNotificationsFeature : Feature
             .Where(c => c.FilterType == FilterType.CraftFilter)
             .ToList();
         var defaultList = _listService.GetDefaultCraftList();
-        if (!lists.Contains(defaultList)) lists.Add(defaultList);
+        if (!lists.Contains(defaultList))
+        {
+            lists.Add(defaultList);
+        }
 
         foreach (var list in lists)
         {

@@ -143,7 +143,6 @@ public class MigrationManagerService : IHostedService
         {
             _logger.LogInformation("正在迁移至版本 6");
             config.TooltipDisplayAmountOwned = true;
-            config.TooltipDisplayMarketAveragePrice = true;
             config.InternalVersion++;
         }
 

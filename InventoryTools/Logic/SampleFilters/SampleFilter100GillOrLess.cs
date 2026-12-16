@@ -6,7 +6,6 @@ using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using InventoryTools.Services.Interfaces;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Features;
 
@@ -36,17 +35,17 @@ public class SampleFilter100GillOrLess : BooleanSetting, ISampleFilter
         _shouldAdd = newValue;
     }
 
+    public override bool AppearsInConfigWindow => false;
+
     public override string Key { get; set; } = "sample1";
-    public override string Name { get; set; } = "100 金币以内";
-    public string SampleDefaultName => "100 金币以内";
+    public override string Name { get; set; } = "100 gil or less";
+    public string SampleDefaultName => "100 gil or less";
 
     public string SampleDescription =>
-        "将添加一个列表，显示可从金币商店以 100 金币以下购买的物品。将同时检查角色和雇员背包。";
+        "This will add a list that will show all items that can be purchased from gil shops under 100 gil. It will look in both character and retainer inventories.";
 
     public SampleFilterType SampleFilterType => SampleFilterType.Sample;
-    public override string HelpText { get; set; } = "显示商店出售价格低于 100 金币的物品。";
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.None;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.None;
+    public override string HelpText { get; set; } = "Shows you any items that sell for under 100 gil at shops.";
     public override string Version => "1.7.0.0";
     public bool ShouldAdd => _shouldAdd;
     public FilterConfiguration AddFilter()

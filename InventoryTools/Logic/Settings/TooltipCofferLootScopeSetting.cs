@@ -6,7 +6,6 @@ using InventoryTools.Logic.Editors;
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
@@ -43,12 +42,12 @@ public class TooltipCofferLootScopeSetting : Setting<List<InventorySearchScope>?
         if (disableColouring != true && HasValueSet(configuration))
         {
             ImGui.PushStyleColor(ImGuiCol.Text, ImGuiColors.HealerGreen);
-            ImGui.LabelText("##" + Key + "标签", Name);
+            ImGui.LabelText("##" + Key + "Label", Name);
             ImGui.PopStyleColor();
         }
         else
         {
-            ImGui.LabelText("##" + Key + "标签", Name);
+            ImGui.LabelText("##" + Key + "Label", Name);
         }
 
         ImGui.SetNextItemWidth(InputSize - 26);
@@ -62,7 +61,7 @@ public class TooltipCofferLootScopeSetting : Setting<List<InventorySearchScope>?
         if (disableReset != true && HasValueSet(configuration))
         {
             ImGui.SameLine();
-            if (ImGui.Button("重置##" + Key + "重置"))
+            if (ImGui.Button("Reset##" + Key + "Reset"))
             {
                 Reset(configuration);
             }
@@ -75,10 +74,8 @@ public class TooltipCofferLootScopeSetting : Setting<List<InventorySearchScope>?
     }
 
     public override string Key { get; set; } = "TooltipCofferLootScope";
-    public override string Name { get; set; } = "宝箱物品（搜索位置）";
-    public override string HelpText { get; set; } = "确定你已拥有的宝箱战利品数量时，应搜索哪些背包？";
-
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.ToolTips;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.CofferLoot;
+    public override string Name { get; set; } = "Coffer Loot (Search Locations)";
+    public override string HelpText { get; set; } = "Which inventories should be searched when determining how many coffer loot items you already own?";
+    
     public override string Version => "1.12.0.0";
 }

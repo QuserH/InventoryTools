@@ -4,7 +4,6 @@ using CriticalCommonLib.Services;
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
@@ -29,10 +28,8 @@ public class TooltipDisplayUnlockCharacterSetting : MultipleChoiceSetting<ulong>
     }
 
     public override string Key { get; set; } = "TooltipDisplayUnlockCharacter";
-    public override string Name { get; set; } = "添加解锁状态（角色）";
-    public override string HelpText { get; set; } = "显示物品解锁状态时，将显示这些角色。留空则显示所有角色。";
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.ToolTips;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.ItemUnlockStatus;
+    public override string Name { get; set; } = "Add Item Unlock Status (Characters)";
+    public override string HelpText { get; set; } = "When showing the unlock status on items, these characters will be displayed. Leave empty to display all characters.";
     public override string Version { get; } = "1.11.0.4";
     public override Dictionary<ulong, string> GetChoices(InventoryToolsConfiguration configuration)
     {
@@ -43,11 +40,11 @@ public class TooltipDisplayUnlockCharacterSetting : MultipleChoiceSetting<ulong>
     {
         if (items.Count == 0)
         {
-            return "将显示全部角色。";
+            return "All characters will be shown.";
         }
         else
         {
-            return string.Format("将显示 {0} 个角色。", items.Count);
+            return $"{items.Count} characters will be shown..";
         }
     }
 

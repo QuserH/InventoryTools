@@ -12,31 +12,28 @@ using InventoryTools.Logic.Settings.Abstract.Generic;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
 using OtterGui;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
 
 public class TooltipUseInformationEnabledSetting : GenericBooleanSetting
 {
-    public TooltipUseInformationEnabledSetting(ILogger<TooltipUseInformationEnabledSetting> logger, ImGuiService imGuiService) : base("TooltipUseInformationEnabled", "启用用途信息", "悬浮提示中是否显示用途信息？例如物品用于配方或作为商店货币等", false, SettingCategory.ToolTips, SettingSubCategory.UseInformation, "1.11.0.11", logger, imGuiService)
+    public TooltipUseInformationEnabledSetting(ILogger<TooltipUseInformationEnabledSetting> logger, ImGuiService imGuiService) : base("TooltipUseInformationEnabled", "Use Information Enabled", "Should use information be shown in the tooltip? For example, the item is used in a recipe or as currency at a shop, etc", true, "1.11.0.11", logger, imGuiService)
     {
     }
-    public override string WizardName { get; } = "显示用途信息";
-    public override uint? Order { get; } = 0;
+    public override string WizardName { get; } = "Show Use Information";
 }
 
 public class TooltipUseInformationModifierSetting : GenericEnumChoiceSetting<TooltipSourceModifier>
 {
-    public TooltipUseInformationModifierSetting(ILogger<TooltipUseInformationModifierSetting> logger, ImGuiService imGuiService) : base("TooltipUseInformationModifier", "用途信息修饰键", "是否仅在按下修饰键时显示悬浮提示？", TooltipSourceModifier.Always, new()
+    public TooltipUseInformationModifierSetting(ILogger<TooltipUseInformationModifierSetting> logger, ImGuiService imGuiService) : base("TooltipUseInformationModifier", "Use Information Modifier Key", "Should the tooltip only be shown if a modifier key is pressed?", TooltipSourceModifier.Always, new()
     {
         {TooltipSourceModifier.Always, "Always"},
         {TooltipSourceModifier.Control, "Control"},
         {TooltipSourceModifier.Shift, "Shift"},
-    }, SettingCategory.ToolTips, SettingSubCategory.UseInformation, "1.11.0.11", logger, imGuiService)
+    }, "1.11.0.11", logger, imGuiService)
     {
     }
-    public override uint? Order { get; } = 2;
 }
 
 public class TooltipUseInformationSetting : Setting<Dictionary<ItemInfoType, TooltipSourceSetting>>
@@ -67,7 +64,7 @@ public class TooltipUseInformationSetting : Setting<Dictionary<ItemInfoType, Too
 
     public override void Draw(InventoryToolsConfiguration configuration, string? customName, bool? disableReset, bool? disableColouring)
     {
-        ImGui.LabelText("##" + Key + "标签", customName ?? Name);
+        ImGui.LabelText("##" + Key + "Label", customName ?? Name);
 
         using (var table = ImRaii.Table("UseConfiguration", 4, ImGuiTableFlags.SizingFixedFit))
         {
@@ -103,10 +100,10 @@ public class TooltipUseInformationSetting : Setting<Dictionary<ItemInfoType, Too
                 }
 
 
-                ImGui.TableSetupColumn("设置", ImGuiTableColumnFlags.NoHeaderLabel);
-                ImGui.TableSetupColumn("名称");
-                ImGui.TableSetupColumn("显示");
-                ImGui.TableSetupColumn("分组模式");
+                ImGui.TableSetupColumn("Settings", ImGuiTableColumnFlags.NoHeaderLabel);
+                ImGui.TableSetupColumn("Name");
+                ImGui.TableSetupColumn("Show");
+                ImGui.TableSetupColumn("Group Mode");
 
                 ImGui.TableHeadersRow();
 
@@ -258,14 +255,10 @@ public class TooltipUseInformationSetting : Setting<Dictionary<ItemInfoType, Too
     }
 
     public override string Key { get; set; } = "TooltipUseInformation";
-    public override string Name { get; set; } = "使用信息设置";
-
-    public override uint? Order { get; } = 3;
+    public override string Name { get; set; } = "Use Information Configuration";
 
     public override string HelpText { get; set; } =
-        "启用用途信息悬浮提示后，各种用途应如何排序/显示等？";
+        "If the use information tooltip is enabled, how should the various uses be ordered/displayed/etc?";
 
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.ToolTips;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.UseInformation;
     public override string Version { get; } = "1.11.0.11";
 }

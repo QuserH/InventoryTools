@@ -17,7 +17,6 @@ using InventoryTools.Compendium.Services;
 using InventoryTools.Ui;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Compendium.Types;
 
@@ -55,9 +54,9 @@ public class SecretRecipeBookCompendiumType : CompendiumType<SecretRecipeBook>
             LazyThreadSafetyMode.ExecutionAndPublication);
     }
 
-    public override string Singular => "秘籍";
-    public override string Plural => "秘籍";
-    public override string Description => "阅读后解锁额外制作配方的秘籍。";
+    public override string Singular => "Master Recipe Book";
+    public override string Plural => "Master Recipe Books";
+    public override string Description => "Master recipe books unlock additional crafting recipes.";
     public override string Key => "secret_recipe_books";
     public override (string?, uint?) Icon => (null, Icons.MasterBookIcon);
 
@@ -106,7 +105,7 @@ public class SecretRecipeBookCompendiumType : CompendiumType<SecretRecipeBook>
         {
             Key = "icon",
             Name = "##Icon",
-            HelpText = "该秘籍的图标",
+            HelpText = "The icon of the master recipe book",
             Version = "15.0.6",
             ValueSelector = GetIcon,
             CompendiumType = this,
@@ -115,24 +114,24 @@ public class SecretRecipeBookCompendiumType : CompendiumType<SecretRecipeBook>
         builder.AddStringColumn(new()
         {
             Key = "name",
-            Name = "名称",
-            HelpText = "该秘籍的名称",
+            Name = "Name",
+            HelpText = "The name of the master recipe book",
             Version = "15.0.6",
             ValueSelector = GetName,
         });
         builder.AddBooleanColumn(new()
         {
             Key = "unlocked",
-            Name = "已解锁？",
-            HelpText = "玩家是否已解锁该秘籍？",
+            Name = "Unlocked?",
+            HelpText = "Has the player unlocked this master recipe book?",
             Version = "15.0.6",
             ValueSelector = row => _unlockState.IsItemUnlocked(row.Item.Value),
         });
         builder.AddItemsColumn(new()
         {
             Key = "recipes_unlocked",
-            Name = "已解锁的配方",
-            HelpText = "该秘籍解锁的配方",
+            Name = "Recipes Unlocked",
+            HelpText = "The recipes unlocked by this master recipe book",
             Version = "15.0.6",
             ValueSelector = row => GetBookUse(row)?.Recipes
                 .Select(r => r.ItemResult)
@@ -147,8 +146,8 @@ public class SecretRecipeBookCompendiumType : CompendiumType<SecretRecipeBook>
         viewBuilder.SetupDefaults(this, row);
 
         viewBuilder.AddTag(
-            () => _unlockState.IsItemUnlocked(row.Item.Value) ? "Read" : "未阅读",
-            () => "玩家是否已阅读该秘籍。",
+            () => _unlockState.IsItemUnlocked(row.Item.Value) ? "Read" : "Not Read",
+            () => "Whether the player has read this master recipe book.",
             () => _unlockState.IsItemUnlocked(row.Item.Value) ? Dalamud.Interface.Colors.ImGuiColors.HealerGreen : Dalamud.Interface.Colors.ImGuiColors.DalamudRed);
 
         var bookUse = GetBookUse(row);
@@ -156,12 +155,12 @@ public class SecretRecipeBookCompendiumType : CompendiumType<SecretRecipeBook>
 
         var info = new List<(string Header, string Value, bool IsVisible)>
         {
-            ("已解锁的配方", recipeCount.ToString(), true),
+            ("Recipes Unlocked", recipeCount.ToString(), true),
         };
         viewBuilder.AddInfoTableSection(new InfoTableSectionOptions()
         {
             SectionKey = "info",
-            SectionName = "信息",
+            SectionName = "Info",
             Items = info,
         });
 
@@ -176,7 +175,7 @@ public class SecretRecipeBookCompendiumType : CompendiumType<SecretRecipeBook>
                 viewBuilder.AddSingleRowRefSection(new SingleRowRefSectionOptions()
                 {
                     SectionKey = "class_job",
-                    SectionName = "职业",
+                    SectionName = "Class",
                     RelatedRef = (RowRef)craftSoulCrystalUse.ClassJob.RowRef,
                 });
             }
@@ -187,7 +186,7 @@ public class SecretRecipeBookCompendiumType : CompendiumType<SecretRecipeBook>
             viewBuilder.AddSingleRowRefSection(new SingleRowRefSectionOptions()
             {
                 SectionKey = "book_item",
-                SectionName = "书籍物品",
+                SectionName = "Book Item",
                 RelatedRef = (RowRef)row.Item,
             });
 
@@ -195,7 +194,7 @@ public class SecretRecipeBookCompendiumType : CompendiumType<SecretRecipeBook>
             viewBuilder.AddItemSourcesSection(new ItemSourcesSectionOptions()
             {
                 SectionKey = "book_item_sources",
-                SectionName = "书籍来源",
+                SectionName = "Book Sources",
                 Sources = itemSources ?? [],
                 SourceType = SourceType.Source,
             });
@@ -207,7 +206,7 @@ public class SecretRecipeBookCompendiumType : CompendiumType<SecretRecipeBook>
             viewBuilder.AddItemListSection(new ItemListSectionOptions()
             {
                 SectionKey = "recipes_unlocked",
-                SectionName = "已解锁的配方",
+                SectionName = "Recipes Unlocked",
                 Items = recipeItems,
             });
         }

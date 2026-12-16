@@ -1,28 +1,32 @@
 using System.Collections.Generic;
 using InventoryTools.Logic.Settings;
 using InventoryTools.Logic.Settings.Abstract;
-using InventoryTools.Localization;
+using InventoryTools.Ui.Config;
+using InventoryTools.Ui.Config.Layouts;
 
 namespace InventoryTools.Logic.Features;
 
 public class TooltipsFeature : Feature
 {
-    public TooltipsFeature(IEnumerable<ISetting> settings) : base(new[]
-        {
-            typeof(TooltipDisplayAmountOwnedSetting),
-            typeof(TooltipMinimumMarketPriceSetting),
-            typeof(TooltipDisplayUnlockSetting),
-            typeof(TooltipSourceInformationEnabledSetting),
-            typeof(TooltipUseInformationEnabledSetting),
-            typeof(TooltipDisplayIngredientPatchSetting),
-            typeof(TooltipDisplayCofferLootSetting),
-            typeof(TooltipDisplayGlamourReadySetSetting),
-        },
-        settings)
+    public TooltipsFeature(IEnumerable<ISetting> settings) : base(settings)
     {
     }
 
-    public override string Name { get; } = "悬浮提示";
-    public override string Description { get; } =
-        "亚拉戈工具箱可为物品悬浮提示添加额外信息。选择要在悬浮提示中显示的内容。如需进一步配置（包括更改各悬浮提示的颜色和专属设置），请打开设置窗口。";
+    public override PageLayout Build()
+    {
+        return Page("feature/tooltips", "Tooltips",
+            Paragraph("Allagan Tools can add extra lines to the game's item tooltips."),
+            Setting<TooltipDisplayAmountOwnedSetting>("Where you own the item"),
+            Setting<TooltipDisplayRetrieveAmountSetting>("How many the active craft list still needs"),
+            Setting<TooltipMinimumMarketPriceSetting>("The market price"),
+            Setting<TooltipDisplayUnlockSetting>("Whether you have learned/unlocked the item"),
+            Setting<TooltipSourceInformationEnabledSetting>("Where the item comes from"),
+            Setting<TooltipUseInformationEnabledSetting>("What the item is used for"),
+            Setting<TooltipDisplayIngredientPatchSetting>("Which patch an ingredient is from"),
+            Setting<TooltipDisplayCofferLootSetting>("What a coffer can contain"),
+            Setting<TooltipDisplayCuratedListsSetting>("Whether the item is on one of your curated lists"),
+            Setting<TooltipDisplayGlamourReadySetSetting>("Whether the item completes an outfit"),
+            Paragraph("Each line has more options in the settings window, under Tooltips. The options include colours, the locations to search, and the display mode.")
+        );
+    }
 }

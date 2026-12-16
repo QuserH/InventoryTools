@@ -1,7 +1,6 @@
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings;
 
@@ -23,12 +22,10 @@ public class AddTitleMenuButtonSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "AddTitleMenuButton";
-    public override string Name { get; set; } = "添加标题栏按钮？";
+    public override string Name { get; set; } = "Add Title Menu Button?";
 
     public override string HelpText { get; set; } =
-        "在标题界面菜单旁添加一个按钮，让你在未登录时也能打开亚拉戈工具箱。";
-
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.TitleMenuButtons;
-    public override SettingSubCategory SettingSubCategory => SettingSubCategory.General;
+        "Adds a button to the title menu along side the dalamud menu items allowing you to open Allagan Tools while not logged in.";
+    
     public override string Version => "1.7.0.0"; 
 }

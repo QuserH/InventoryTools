@@ -2,7 +2,6 @@ using CriticalCommonLib.MarketBoard;
 using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
-using InventoryTools.Localization;
 
 namespace InventoryTools.Logic.Settings
 {
@@ -28,12 +27,10 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "MarketRefreshTime";
-        public override string Name { get; set; } = "将市场价格保留 X 小时";
+        public override string Name { get; set; } = "Keep market prices for X hours";
 
-        public override string WizardName { get; } = "保留 X 小时";
-        public override string HelpText { get; set; } = "在从 Universalis 刷新前，市场价格应保留多久？";
-        public override SettingCategory SettingCategory { get; set; } = SettingCategory.MarketBoard;
-        public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.Market;
+        public override string WizardName { get; } = "Persist for X hours";
+        public override string HelpText { get; set; } = "How long should we store the market prices for before refreshing from universalis?";
         public override string Version => "1.7.0.0";
     }
 }

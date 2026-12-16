@@ -13,8 +13,6 @@ public class CraftOverlayMaxExpandedItemsSetting : GenericIntegerSetting
         "展开时的最大物品数",
         "制作悬浮窗展开时应显示多少件物品？",
         5,
-        SettingCategory.CraftOverlay,
-        SettingSubCategory.General,
         "1.11.0.8",
         logger,
         imGuiService)
