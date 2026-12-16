@@ -60,17 +60,23 @@ UI_METHODS = {
     "notifywarning", "success", "warning", "error", "info",
     "textcentered", "linecentered", "texttitled", "label", "title",
     "format", "string.format",
+    # 新配置系统布局构建器（Ui/Config/LayoutBuilder.cs）
+    "page", "pagegroup", "section", "collapsible", "collapsibleopen",
+    "paragraph", "bullet", "link", "openwindow", "setting",
+    # 新图鉴/设置辅助方法
+    "base", "addtag", "addlink", "groupeditems", "tryon", "menu", "addslot",
 }
 
 # 文本属性：表达式体（Name => "..."）或对象初始化/赋值（Name = "..."）
 TEXT_PROPS = (
-    "Name", "Plural", "Singular", "Description", "HelpText", "SectionName",
-    "RenderName", "Label", "Title", "Tooltip", "HeaderName", "DisplayName",
-    "ColumnName", "FilterName", "StatusText", "Message", "Text",
+    "Name", "Plural", "Singular", "SingularName", "PluralName", "Description",
+    "HelpText", "SectionName", "RenderName", "Label", "Title", "Tooltip",
+    "HeaderName", "DisplayName", "ColumnName", "FilterName", "StatusText",
+    "Message", "Text", "CurrentGroupLabel", "ScopeHelpText", "WindowName",
 )
 
 PROP_CONTEXT = re.compile(
-    r'\b(' + "|".join(TEXT_PROPS) + r')\s*(?:=>|=)\s*$')
+    r'\b(' + "|".join(TEXT_PROPS) + r')\s*(?:\{[^{}]*\}\s*)?(?:=>|=)\s*$')
 ASSIGN_CTX = re.compile(r'([A-Za-z_]\w*)\s*=\s*$')
 ARROW_CTX = re.compile(r'([A-Za-z_]\w*)\s*=>\s*$')
 
@@ -189,6 +195,24 @@ def tokenize(text):
     return tokens
 
 
+def _strip_generic_suffix(prefix):
+    """Remove a trailing generic type argument list, e.g. 'Setting<Foo>' -> 'Setting'."""
+    s = prefix.rstrip()
+    if not s.endswith(">"):
+        return s
+    depth = 0
+    i = len(s) - 1
+    while i >= 0:
+        if s[i] == ">":
+            depth += 1
+        elif s[i] == "<":
+            depth -= 1
+            if depth == 0:
+                return s[:i].rstrip()
+        i -= 1
+    return s
+
+
 def get_call_context(text, start):
     """Return (enclosing_method_name, unclosed_brace_depth_at_that_call).
 
@@ -212,7 +236,8 @@ def get_call_context(text, start):
             if depth > 0:
                 depth -= 1
             else:
-                m = re.search(r"([A-Za-z_][\w]*(?:\.[A-Za-z_][\w]*)*)\s*$", prefix[:i])
+                call_prefix = _strip_generic_suffix(prefix[:i])
+                m = re.search(r"([A-Za-z_][\w]*(?:\.[A-Za-z_][\w]*)*)\s*$", call_prefix)
                 name = m.group(1).split(".")[-1].lower() if m else None
                 return name, curly
         i -= 1
@@ -289,7 +314,7 @@ def process_file(path):
         translated = None
         if help_attr:
             translated = translate_content(content)
-        elif is_text_assign or is_text_arrow:
+        elif is_text_assign or is_text_arrow or prop:
             translated = translate_content(content)
         elif blocked_by_assign:
             translated = None
@@ -301,7 +326,7 @@ def process_file(path):
             applied.append((text.count("\n", 0, pos) + 1, content, translated))
         else:
             out.append(tok)
-            in_ui = help_attr or is_text_assign or is_text_arrow or \
+            in_ui = help_attr or is_text_assign or is_text_arrow or prop or \
                 (method in UI_METHODS and not blocked_by_assign)
             if in_ui and content and not has_cjk(content):
                 visible, _ = split_id(content)

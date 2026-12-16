@@ -11,7 +11,7 @@ namespace InventoryTools.Logic.Settings
         public override ModifiableHotkey DefaultValue { get; set; } = new(VirtualKey.NO_KEY);
         public static string AsKey => "HotkeyAirshipsWindow";
         public override string Key { get; set; } = AsKey;
-        public override string Name { get; set; } = "Toggle Airships Window";
+        public override string Name { get; set; } = "切换飞空艇窗口";
 
         public override string HelpText { get; set; } =
             "The hotkey to toggle the airships window.";

@@ -199,7 +199,7 @@ public class MountCompendiumType : CompendiumType<Mount>
             transient.Description.ToImGuiString();
 
         viewBuilder.AddTag(
-            () => _unlockState.IsMountUnlocked(row) ? "Unlocked" : "未解锁",
+            () => _unlockState.IsMountUnlocked(row) ? "已解锁" : "未解锁",
             () => "已解锁",
             () => _unlockState.IsMountUnlocked(row) ? ImGuiColors.HealerGreen : ImGuiColors.DalamudRed);
 

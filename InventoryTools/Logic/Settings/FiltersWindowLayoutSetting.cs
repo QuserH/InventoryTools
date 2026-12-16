@@ -20,9 +20,9 @@ public class FiltersWindowLayoutSetting : ChoiceSetting<WindowLayout>
     }
 
     public override string Key { get; set; } = "FilterWindowLayout";
-    public override string Name { get; set; } = "Items Window Layout";
+    public override string Name { get; set; } = "物品窗口布局";
     public override string WizardName { get; } = "Items Window";
-    public override string HelpText { get; set; } = "Set the layout of the items window";
+    public override string HelpText { get; set; } = "设置物品窗口布局";
     
     public override string? Image { get; } = "items_display";
 

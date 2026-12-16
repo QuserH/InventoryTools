@@ -49,6 +49,6 @@ public record LinksSectionOptions : SectionOptions
         this.HideHeader = true;
         this.HideWhenEmpty = true;
     }
-    public override required string SectionName { get; init; } = "Links";
+    public override required string SectionName { get; init; } = "链接";
     public List<(string Link, string HelpText, ISharedImmediateTexture texture)> Links { get; init; } = new();
 }

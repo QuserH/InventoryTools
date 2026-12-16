@@ -35,12 +35,12 @@ public class ContextMenuItemSearchScopeSetting : Setting<List<InventorySearchSco
         if (disableColouring != true && HasValueSet(configuration))
         {
             ImGui.PushStyleColor(ImGuiCol.Text, ImGuiColors.HealerGreen);
-            ImGui.LabelText("##" + Key + "Label", Name);
+            ImGui.LabelText("##" + Key + "标签", Name);
             ImGui.PopStyleColor();
         }
         else
         {
-            ImGui.LabelText("##" + Key + "Label", Name);
+            ImGui.LabelText("##" + Key + "标签", Name);
         }
 
         ImGui.SetNextItemWidth(InputSize - 26);
@@ -54,7 +54,7 @@ public class ContextMenuItemSearchScopeSetting : Setting<List<InventorySearchSco
         if (disableReset != true && HasValueSet(configuration))
         {
             ImGui.SameLine();
-            if (ImGui.Button("Reset##" + Key + "Reset"))
+            if (ImGui.Button("重置##" + Key + "重置"))
             {
                 Reset(configuration);
             }
@@ -67,8 +67,8 @@ public class ContextMenuItemSearchScopeSetting : Setting<List<InventorySearchSco
     }
 
     public override string Key { get; set; } = "ItemSearchScope";
-    public override string Name { get; set; } = "Context Menu - Search Scope";
-    public override string HelpText { get; set; } = "When searching for an item across the inventories AT knows about, which inventories should be searched?";
+    public override string Name { get; set; } = "快捷菜单 - 搜索范围";
+    public override string HelpText { get; set; } = "在亚拉戈工具箱已知的背包中搜索物品时，应搜索哪些背包？";
 
     public override string WizardName { get; } = "Search Scope";
     public override string Version => "1.7.0.13";

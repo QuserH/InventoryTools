@@ -104,6 +104,6 @@ public class LevelViewSection : ViewSection
 
 public record LevelViewSectionOptions : SectionOptions
 {
-    public override required string SectionName { get; init; } = "Location";
+    public override required string SectionName { get; init; } = "位置";
     public RowRef<Level> Level { get; init; }
 }

@@ -6,16 +6,16 @@ public class FilteringHelpLayout : ContentLayout
 {
     public override PageLayout Build()
     {
-        return Page("help/filtering", "Filtering",
-            Section("Advanced search syntax",
-                Paragraph("When creating a list, or when searching through the results of a list, you can use a series of operators to make your search more specific. Which operators are available depends on what you are searching against."),
-                Bullet("!  - results that do not contain what is entered - text and numbers."),
-                Bullet("<  - results with a value less than what is entered - numbers."),
-                Bullet(">  - results with a value greater than what is entered - numbers."),
-                Bullet(">= - results with a value greater than or equal to what is entered - numbers."),
-                Bullet("<= - results with a value less than or equal to what is entered - numbers."),
-                Bullet("=  - results with a value exactly equal to what is entered - text and numbers."),
-                Bullet("&& and || - AND and OR respectively, used to chain operators together."))
+        return Page("help/filtering", "筛选",
+            Section("高级搜索语法",
+                Paragraph("创建清单或搜索清单结果时，可以使用一系列运算符来细化搜索。可用运算符取决于搜索对象。"),
+                Bullet("!  - 不包含输入内容的结果 - 文本和数字。"),
+                Bullet("<  - 数值小于输入内容的结果 - 数字。"),
+                Bullet(">  - 数值大于输入内容的结果 - 数字。"),
+                Bullet(">= - 数值大于或等于输入内容的结果 - 数字。"),
+                Bullet("<= - 数值小于或等于输入内容的结果 - 数字。"),
+                Bullet("=  - 数值或文本与输入内容完全相等的结果 - 文本和数字。"),
+                Bullet("&& 和 || - 分别表示 AND 和 OR，用于组合多个运算符。"))
         );
     }
 }

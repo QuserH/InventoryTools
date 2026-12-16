@@ -7,13 +7,13 @@ public class HistoryLayout : ConfigLayout
 {
     public override PageLayout Build()
     {
-        return Page("history", "History",
-            Paragraph("Records items moving into, out of and around your inventories so you can look back at what changed. History lists then read from that record."),
-            Paragraph("Without this enabled, History type lists will not function."),
-            Section("Tracking",
-                Setting<HistoryEnabledSetting>("Track inventory changes"),
+        return Page("history", "历史",
+            Paragraph("记录物品进出或在你各库存之间移动的情况，以便你回顾发生了什么变化。历史清单随后会读取这些记录。"),
+            Paragraph("未启用此项时，历史类型清单将无法工作。"),
+            Section("追踪",
+                Setting<HistoryEnabledSetting>("追踪库存变动"),
                 EnabledBy<HistoryEnabledSetting>(
-                    Setting<HistoryTrackEventsSetting>("Events worth recording")))
+                    Setting<HistoryTrackEventsSetting>("需要记录的事件")))
         );
     }
 }

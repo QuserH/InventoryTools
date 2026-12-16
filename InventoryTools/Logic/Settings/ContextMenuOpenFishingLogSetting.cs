@@ -22,7 +22,7 @@ public class ContextMenuOpenFishingLogSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "OpenFishingLogContextMenu";
-    public override string Name { get; set; } = "Context Menu - Open Fishing Log";
+    public override string Name { get; set; } = "快捷菜单 - 打开钓鱼笔记";
 
     public override string WizardName { get; } = "Open Fishing Log";
 

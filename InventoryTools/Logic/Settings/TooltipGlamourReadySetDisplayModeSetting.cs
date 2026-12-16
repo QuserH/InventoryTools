@@ -20,7 +20,7 @@ public class TooltipGlamourReadySetDisplayModeSetting : ChoiceSetting<GlamourRea
     }
 
     public override string Key { get; set; } = "TooltipGlamourReadySetDisplayMode";
-    public override string Name { get; set; } = "Display Mode";
+    public override string Name { get; set; } = "显示模式";
 
     public override string WizardName { get; } = "Display Mode";
 

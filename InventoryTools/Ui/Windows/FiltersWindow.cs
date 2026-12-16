@@ -1828,7 +1828,7 @@ namespace InventoryTools.Ui
                         ImGui.SameLine();
                         ImGui.Image(ImGuiService.GetIconTexture(Icons.ExclamationIcon).Handle,
                             new Vector2(22, 22));
-                        ImGuiUtil.HoverTooltip($"It appears you are sending too many requests to Universalis, if you have multiple plugins requesting marketboard data, this is the most likely cause.");
+                        ImGuiUtil.HoverTooltip($"你似乎向 Universalis 发送了过多请求，如果有多个插件同时请求市场布告板数据，这很可能是原因所在。");
                     }
 
                     if (filterConfiguration.FilterType == FilterType.CraftFilter)

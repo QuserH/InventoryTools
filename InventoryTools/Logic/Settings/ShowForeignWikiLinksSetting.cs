@@ -1,4 +1,4 @@
-using InventoryTools.Logic.Settings.Abstract;
+﻿using InventoryTools.Logic.Settings.Abstract;
 using InventoryTools.Services;
 using Microsoft.Extensions.Logging;
 using InventoryTools.Localization;
@@ -27,7 +27,5 @@ public class ShowForeignWikiLinksSetting : BooleanSetting
     public override string HelpText { get; set; } =
         "是否在道具右键菜单中显示国外Wiki站点的链接（Garland Tools、Teamcraft、Universalis、Gamer Escape、Console Games Wiki）？";
 
-    public override SettingCategory SettingCategory { get; set; } = SettingCategory.General;
-    public override SettingSubCategory SettingSubCategory { get; } = SettingSubCategory.General;
     public override string Version => "1.7.0.0";
 }

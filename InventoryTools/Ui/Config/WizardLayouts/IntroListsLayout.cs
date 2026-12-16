@@ -6,15 +6,15 @@ public class IntroListsLayout : ContentLayout
 {
     public override PageLayout Build()
     {
-        return Page("intro/lists", "Lists",
-            Paragraph("Almost everything in the plugin hangs off a list. A list is a saved search over your items, and once you have one you can highlight its results in game, sort them, or track them."),
-            Section("Three kinds",
-                Bullet("Search list: find items across your inventories."),
-                Bullet("Sort list: find items and work out where they should be moved to."),
-                Bullet("Game item list: search every item in the game, not just the ones you own.")),
-            Section("Have a look",
-                Paragraph("The items window is where lists live. There are sample lists you can install as well."),
-                OpenWindow<FiltersWindow>("Open the items window"))
+        return Page("intro/lists", "列表",
+            Paragraph("插件中几乎所有功能都围绕清单展开。清单是对物品的已保存搜索，创建后你可以在游戏中高亮其结果、整理它们或追踪它们。"),
+            Section("三种类型",
+                Bullet("搜索清单：在你的所有库存中查找物品。"),
+                Bullet("整理清单：查找物品并计算它们应该移到哪里。"),
+                Bullet("游戏物品清单：搜索游戏中的所有物品，而不仅是你拥有的物品。")),
+            Section("看一看",
+                Paragraph("物品窗口是清单所在之处。你也可以安装示例清单。"),
+                OpenWindow<FiltersWindow>("打开物品窗口"))
         );
     }
 }

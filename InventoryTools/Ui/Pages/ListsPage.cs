@@ -39,7 +39,7 @@ namespace InventoryTools.Ui.Pages
         public override void Initialize() { }
 
         public override string Key { get; } = "data/lists";
-        public override string Name { get; } = "Lists";
+        public override string Name { get; } = "列表";
 
         public PopupMenu GetListMenu(FilterConfiguration configuration)
         {
@@ -137,7 +137,7 @@ namespace InventoryTools.Ui.Pages
                         _draggedItemKey = key;
                         _draggedSection = payloadId;
                         ImGui.SetDragDropPayload(payloadId, []);
-                        ImGui.TextUnformatted("Moving: " + (config.Name != "" ? config.Name : "Untitled"));
+                        ImGui.TextUnformatted("正在移动：" + (config.Name != "" ? config.Name : "Untitled"));
                     }
                 }
 
@@ -209,9 +209,9 @@ namespace InventoryTools.Ui.Pages
                 .Where(c => c.FilterType == FilterType.CraftFilter && !c.CraftListDefault)
                 .ToList();
 
-            if (ImGui.CollapsingHeader("Item Lists", ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.CollapsingHeader))
+            if (ImGui.CollapsingHeader("物品列表", ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.CollapsingHeader))
             {
-                if (ImGui.Button("Import from Clipboard##itemlist"))
+                if (ImGui.Button("从剪贴板导入##itemlist"))
                 {
                     ImportFromClipboard(false);
                 }
@@ -229,7 +229,7 @@ namespace InventoryTools.Ui.Pages
 
                 if (itemLists.Count == 0)
                 {
-                    ImGui.TextUnformatted("No item lists created yet!");
+                    ImGui.TextUnformatted("尚未创建物品列表！");
                 }
                 else
                 {
@@ -242,9 +242,9 @@ namespace InventoryTools.Ui.Pages
 
             ImGui.Spacing();
 
-            if (ImGui.CollapsingHeader("Craft Lists", ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.CollapsingHeader))
+            if (ImGui.CollapsingHeader("制作列表", ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.CollapsingHeader))
             {
-                if (ImGui.Button("Import from Clipboard##craftlist"))
+                if (ImGui.Button("从剪贴板导入##craftlist"))
                 {
                     ImportFromClipboard(true);
                 }
@@ -262,7 +262,7 @@ namespace InventoryTools.Ui.Pages
 
                 if (craftLists.Count == 0)
                 {
-                    ImGui.TextUnformatted("No craft lists created yet!");
+                    ImGui.TextUnformatted("尚未创建制作列表！");
                 }
                 else
                 {

@@ -25,7 +25,7 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "AutoSave";
-        public override string Name { get; set; } = "Auto save inventories/configuration?";
+        public override string Name { get; set; } = "自动保存背包/配置？";
 
         public override string WizardName { get; } = "Auto save inventories?";
 

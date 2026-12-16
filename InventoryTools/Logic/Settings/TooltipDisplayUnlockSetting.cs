@@ -22,7 +22,7 @@ public class TooltipDisplayUnlockSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "TooltipDisplayUnlockSetting";
-    public override string Name { get; set; } = "Add Item Unlock Status";
-    public override string HelpText { get; set; } = "If an item can be unlocked/acquired, shows if your characters have unlocked/acquired said item. Can be configured to show specific characters inside the configuration window.";
+    public override string Name { get; set; } = "添加解锁状态";
+    public override string HelpText { get; set; } = "若物品可解锁/获得，显示你的角色是否已解锁/获得该物品。可在设置窗口中配置显示特定角色。";
     public override string Version { get; } = "1.11.0.4";
 }

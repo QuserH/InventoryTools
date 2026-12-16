@@ -22,7 +22,7 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "ItemSearchContextMenu";
-        public override string Name { get; set; } = "Context Menu - Search";
+        public override string Name { get; set; } = "快捷菜单 - 搜索";
 
         public override string WizardName { get; } = "Search";
 

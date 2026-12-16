@@ -12,12 +12,12 @@ public class ShopHighlightingNpcColorSetting : GenericEnumChoiceSetting<ObjectHi
 {
     public ShopHighlightingNpcColorSetting(ILogger<ShopHighlightingNpcColorSetting> logger, ImGuiService imGuiService) : base("ShopHighlightingNpcColor", "商店高亮 - NPC 高亮颜色", "商店物品高亮时，用于高亮世界中 NPC 的颜色。", ObjectHighlightColor.Green, new Dictionary<ObjectHighlightColor, string>
     {
-        { ObjectHighlightColor.Red,     "Red"     },
-        { ObjectHighlightColor.Green,   "Green"   },
-        { ObjectHighlightColor.Blue,    "Blue"    },
-        { ObjectHighlightColor.Yellow,  "Yellow"  },
-        { ObjectHighlightColor.Orange,  "Orange"  },
-        { ObjectHighlightColor.Magenta, "Magenta" },
+        { ObjectHighlightColor.Red,     "红色"     },
+        { ObjectHighlightColor.Green,   "绿色"   },
+        { ObjectHighlightColor.Blue,    "蓝色"    },
+        { ObjectHighlightColor.Yellow,  "黄色"  },
+        { ObjectHighlightColor.Orange,  "橙色"  },
+        { ObjectHighlightColor.Magenta, "品红" },
     }, "15.0.4", logger, imGuiService)
     {
     }

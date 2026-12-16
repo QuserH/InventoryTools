@@ -146,7 +146,7 @@ public class QuestCompendiumType : CompendiumType<Quest>
     public override void BuildViewFields(CompendiumViewBuilder viewBuilder, Quest row)
     {
         viewBuilder.SetupDefaults(this, row);
-        viewBuilder.AddLink($"https://ffxiv.consolegameswiki.com/wiki/{HttpUtility.UrlEncode(row.AsConsoleGamesWikiName())}", "Open in Console Games Wiki", "consolegameswiki");
+        viewBuilder.AddLink($"https://ffxiv.consolegameswiki.com/wiki/{HttpUtility.UrlEncode(row.AsConsoleGamesWikiName())}", "在 Console Games Wiki 中打开", "consolegameswiki");
         var dialogueSheet = _questDialogueFactory.Invoke(row.Id.ToImGuiString());
         var dialogue = dialogueSheet.GetRowOrDefault(0);
         if (dialogue != null)
@@ -154,7 +154,7 @@ public class QuestCompendiumType : CompendiumType<Quest>
             viewBuilder.Description = dialogue.Value.Value.ToImGuiString();
         }
         viewBuilder.AddTag(
-            () => _unlockState.IsQuestCompleted(row) ? "Completed" : "未完成",
+            () => _unlockState.IsQuestCompleted(row) ? "已完成" : "未完成",
             () => "该任务是否已完成？",
             () => _unlockState.IsQuestCompleted(row) ? ImGuiColors.HealerGreen : ImGuiColors.DalamudRed);
         viewBuilder.AddCollectionRowRefSection(new CollectionRowRefSectionOptions()

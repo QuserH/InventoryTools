@@ -14,19 +14,19 @@ public class TooltipsFeature : Feature
 
     public override PageLayout Build()
     {
-        return Page("feature/tooltips", "Tooltips",
-            Paragraph("Allagan Tools can add extra lines to the game's item tooltips."),
-            Setting<TooltipDisplayAmountOwnedSetting>("Where you own the item"),
-            Setting<TooltipDisplayRetrieveAmountSetting>("How many the active craft list still needs"),
-            Setting<TooltipMinimumMarketPriceSetting>("The market price"),
-            Setting<TooltipDisplayUnlockSetting>("Whether you have learned/unlocked the item"),
-            Setting<TooltipSourceInformationEnabledSetting>("Where the item comes from"),
-            Setting<TooltipUseInformationEnabledSetting>("What the item is used for"),
-            Setting<TooltipDisplayIngredientPatchSetting>("Which patch an ingredient is from"),
-            Setting<TooltipDisplayCofferLootSetting>("What a coffer can contain"),
-            Setting<TooltipDisplayCuratedListsSetting>("Whether the item is on one of your curated lists"),
-            Setting<TooltipDisplayGlamourReadySetSetting>("Whether the item completes an outfit"),
-            Paragraph("Each line has more options in the settings window, under Tooltips. The options include colours, the locations to search, and the display mode.")
+        return Page("feature/tooltips", "悬浮提示",
+            Paragraph("亚拉戈工具箱可以为游戏内的物品悬浮提示添加额外信息行。"),
+            Setting<TooltipDisplayAmountOwnedSetting>("你拥有该物品的位置"),
+            Setting<TooltipDisplayRetrieveAmountSetting>("当前制作清单还需要多少"),
+            Setting<TooltipMinimumMarketPriceSetting>("市场价格"),
+            Setting<TooltipDisplayUnlockSetting>("你是否已学会/解锁该物品"),
+            Setting<TooltipSourceInformationEnabledSetting>("物品来源"),
+            Setting<TooltipUseInformationEnabledSetting>("物品用途"),
+            Setting<TooltipDisplayIngredientPatchSetting>("材料所属的版本"),
+            Setting<TooltipDisplayCofferLootSetting>("宝箱可能包含的内容"),
+            Setting<TooltipDisplayCuratedListsSetting>("物品是否在你的某个精选清单中"),
+            Setting<TooltipDisplayGlamourReadySetSetting>("该物品是否可完成一套外观套装"),
+            Paragraph("每一行在设置窗口的“悬浮提示”下还有更多选项，包括颜色、搜索位置和显示模式。")
         );
     }
 }

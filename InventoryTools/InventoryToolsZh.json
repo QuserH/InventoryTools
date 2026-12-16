@@ -1,4 +1,4 @@
-{
+﻿{
   "Disabled": false,
   "Testing": false,
   "ScheduledForDeletion": false,
@@ -18,7 +18,7 @@
   "CategoryTags": null,
   "IsHide": false,
   "InternalName": "InventoryToolsZh",
-  "AssemblyVersion": "1.15.0.20",
+  "AssemblyVersion": "1.15.1.2",
   "RepoUrl": "https://github.com/Critical-Impact/InventoryTools",
   "ApplicableVersion": "any",
   "MinimumDalamudVersion": null,

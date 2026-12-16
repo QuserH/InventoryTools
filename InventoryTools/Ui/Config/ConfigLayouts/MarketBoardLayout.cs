@@ -7,18 +7,18 @@ public class MarketBoardLayout : ConfigLayout
 {
     public override PageLayout Build()
     {
-        return Page("marketboard", "Market Board",
-            Paragraph("Market prices come from Universalis rather than the game, so they are fetched and cached rather than read live."),
-            Section("Worlds to price",
-                Paragraph("These combine into a single list, the extra worlds below are added to your home and current world rather than replacing them."),
-                Setting<MarketBoardUseHomeWorldSetting>("Home world"),
-                Setting<MarketBoardUseActiveWorldSetting>("Current world"),
-                Setting<MarketBoardExtraWorldsSetting>("Additional worlds")),
-            Section("Downloading",
-            Paragraph("Should pricing data be downloaded automatically? If not-enabled the 'Refresh Market Prices' button must be pressed to download pricing for items."),
-                Setting<AutomaticallyDownloadPricesSetting>("Download prices automatically"),
-                Setting<MarketRefreshTimeHoursSetting>("Keep prices for (hours)"),
-                Setting<MarketBoardSaleCountLimitSetting>("Sale history window (days)"))
+        return Page("marketboard", "市场布告板",
+            Paragraph("市场价格来自 Universalis 而不是游戏本身，因此是获取后缓存而非实时读取。"),
+            Section("查询价格的服务器",
+                Paragraph("这些服务器会合并为一个列表，下方额外服务器会添加到你的主服务器和当前服务器，而不是替换它们。"),
+                Setting<MarketBoardUseHomeWorldSetting>("主服务器"),
+                Setting<MarketBoardUseActiveWorldSetting>("当前服务器"),
+                Setting<MarketBoardExtraWorldsSetting>("额外服务器")),
+            Section("下载",
+            Paragraph("是否自动下载价格数据？关闭后，必须按下“刷新市场价格”按钮才能下载物品价格。"),
+                Setting<AutomaticallyDownloadPricesSetting>("自动下载价格"),
+                Setting<MarketRefreshTimeHoursSetting>("价格保留时间（小时）"),
+                Setting<MarketBoardSaleCountLimitSetting>("销售历史窗口（天）"))
         );
     }
 }

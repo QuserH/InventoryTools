@@ -156,7 +156,7 @@ public class MinionCompendiumType : CompendiumType<Companion>
         var transientInformation = _companionTransientSheet.GetRow(row.RowId);
         viewBuilder.Description = transientInformation.DescriptionEnhanced.ToImGuiString();
         viewBuilder.AddTag(
-            () => _unlockState.IsCompanionUnlocked(row) ? "Unlocked" : "未解锁",
+            () => _unlockState.IsCompanionUnlocked(row) ? "已解锁" : "未解锁",
             () => "该宠物是否已解锁？",
             () => _unlockState.IsCompanionUnlocked(row) ? ImGuiColors.HealerGreen : ImGuiColors.DalamudRed);
         viewBuilder.AddTag(() => "类型：" + transientInformation.MinionSkillType.Value.Name.ToImGuiString(), () => "该宠物的技能类型。");

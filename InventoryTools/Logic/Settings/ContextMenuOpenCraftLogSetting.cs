@@ -22,7 +22,7 @@ public class ContextMenuOpenCraftingLogSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "OpenCraftingLogContextMenu";
-    public override string Name { get; set; } = "Context Menu - Open Crafting Log";
+    public override string Name { get; set; } = "快捷菜单 - 打开制作笔记";
 
     public override string WizardName { get; } = "Open Crafting Log";
 

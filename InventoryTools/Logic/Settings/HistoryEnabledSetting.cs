@@ -18,7 +18,7 @@ public class HistoryEnabledSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "HistoryEnabled";
-    public override string Name { get; set; } = "Enable History Tracking?";
+    public override string Name { get; set; } = "启用历史追踪？";
     public override string WizardName { get; } = "Track Item History?";
 
     public override string HelpText { get; set; } =

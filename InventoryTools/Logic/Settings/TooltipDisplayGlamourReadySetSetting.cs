@@ -19,7 +19,7 @@ public class TooltipDisplayGlamourReadySetSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "TooltipDisplayGlamourReadySet";
-    public override string Name { get; set; } = "Outfit Glamour Info";
+    public override string Name { get; set; } = "套装幻化信息";
 
     public override string WizardName { get; } = "Outfit Glamour Info";
 

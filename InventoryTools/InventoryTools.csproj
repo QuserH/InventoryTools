@@ -1,9 +1,9 @@
 ﻿<Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
     <AssemblyName>InventoryToolsZh</AssemblyName>
-    <Version>1.15.0.20</Version>
-    <AssemblyVersion>1.15.0.20</AssemblyVersion>
-    <FileVersion>1.15.0.20</FileVersion>
+    <Version>1.15.1.2</Version>
+    <AssemblyVersion>1.15.1.2</AssemblyVersion>
+    <FileVersion>1.15.1.2</FileVersion>
     <NoWarn>IDE0003</NoWarn>
     <NoWarn>S3267</NoWarn>
     <OutputType>Library</OutputType>

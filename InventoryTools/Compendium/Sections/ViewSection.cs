@@ -38,7 +38,7 @@ public abstract class ViewSection : ICompendiumViewSection
                 _headerButtons.Add(new ImGuiService.HeaderButton()
                 {
                     Id = "Menu",
-                    Label = "Menu",
+                    Label = "菜单",
                     Image = "menu",
                     Callback = () => { },
                 });

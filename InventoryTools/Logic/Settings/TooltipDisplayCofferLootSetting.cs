@@ -19,7 +19,7 @@ public class TooltipDisplayCofferLootSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "TooltipDisplayCofferLoot";
-    public override string Name { get; set; } = "Coffer Loot Info";
+    public override string Name { get; set; } = "宝箱物品信息";
 
     public override string WizardName { get; } = "Coffer Loot Info";
 

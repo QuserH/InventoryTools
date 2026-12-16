@@ -6,14 +6,14 @@ public class IntroWelcomeLayout : ContentLayout
 {
     public override PageLayout Build()
     {
-        return Page("intro/welcome", "Overview",
-            Paragraph("Allagan Tools does three main things. The next few pages cover each briefly. It should take a minute, and all of it is in the Help window later if you want more detail."),
-            Section("Track your inventories",
-                Paragraph("Every item across your characters, retainers, free company, saddlebag and glamour chest, searchable in one place.")),
-            Section("Plan your crafts",
-                Paragraph("Break a craft down into every sub-item, see what you already own, and find where the rest can be bought or gathered.")),
-            Section("Look things up",
-                Paragraph("A database covering items, monsters, duties, NPCs, airships and more telling you where things come from and what they are used for."))
+        return Page("intro/welcome", "概览",
+            Paragraph("亚拉戈工具箱主要有三大功能。接下来几页会简要介绍每一项，大约一分钟即可看完；之后也可以随时在帮助窗口中查看更多细节。"),
+            Section("追踪你的背包",
+                Paragraph("你所有角色、雇员、部队、鞍囊和幻化衣柜中的每件物品，都可以在一个地方搜索。")),
+            Section("规划你的制作",
+                Paragraph("将制作拆解为每个子物品，查看你已拥有什么，并找出其余物品在哪里购买或采集。")),
+            Section("查询信息",
+                Paragraph("涵盖物品、怪物、副本、NPC、飞空艇等的数据库，告诉你物品来自哪里以及有什么用途。"))
         );
     }
 }

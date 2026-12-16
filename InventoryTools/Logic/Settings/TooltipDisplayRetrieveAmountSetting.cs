@@ -18,7 +18,7 @@ public partial class TooltipDisplayRetrieveAmountSetting : BooleanSetting
     }
 
     public override string Key { get; set; } = "DisplayRetrievalAmount";
-    public override string Name { get; set; } = "Add Amount to Retrieve";
+    public override string Name { get; set; } = "添加取回数量";
 
     public override string WizardName { get; } = "Amount to Retrieve";
 

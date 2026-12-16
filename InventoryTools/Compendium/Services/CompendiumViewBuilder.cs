@@ -500,7 +500,7 @@ public class CompendiumViewBuilder
 
     public void SetupDefaults<T>(ICompendiumType<T> compendiumType, T row)
     {
-        this.Title = compendiumType.GetName(row) ?? "Unknown";
+        this.Title = compendiumType.GetName(row) ?? "未知";
         var rowSubtitle = compendiumType.GetSubtitle(row);
         if (rowSubtitle != null)
         {

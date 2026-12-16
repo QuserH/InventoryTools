@@ -110,7 +110,7 @@ public class BGMCompendiumType : CompendiumType<BGM>
             {
                 viewBuilder.Description = bgmOrchestrion.Orchestrion.Value.Description.ToImGuiString();
                 viewBuilder.AddTag(
-                    () => _unlockState.IsOrchestrionUnlocked(bgmOrchestrion.Orchestrion.Value) ? "Unlocked" : "未解锁",
+                    () => _unlockState.IsOrchestrionUnlocked(bgmOrchestrion.Orchestrion.Value) ? "已解锁" : "未解锁",
                     () => "该管弦乐琴乐谱是否已解锁？",
                     () => _unlockState.IsOrchestrionUnlocked(bgmOrchestrion.Orchestrion.Value) ? ImGuiColors.HealerGreen : ImGuiColors.DalamudRed);
                 if (_orchestionToItem.Value.TryGetValue(bgmOrchestrion.OrchestrionId, out var orchestrionItemId))

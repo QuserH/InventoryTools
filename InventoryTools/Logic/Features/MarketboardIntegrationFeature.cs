@@ -14,11 +14,11 @@ public class MarketboardIntegrationFeature : Feature
 
     public override PageLayout Build()
     {
-        return Page("feature/marketboard", "Market Board",
-            Paragraph("Prices come from Universalis, not from the game. The plugin downloads the prices and keeps a local copy. When this is on, prices are automatically downloaded. If not on, you must hit 'Refresh Market Prices' each time you want to get updated pricing on items."),
-            Setting<AutomaticallyDownloadPricesSetting>("Download prices automatically"),
-            Setting<MarketRefreshTimeHoursSetting>("Keep prices for this many hours"),
-            Setting<MarketBoardSaleCountLimitSetting>("Days of sale history to include")
+        return Page("feature/marketboard", "市场布告板",
+            Paragraph("价格来自 Universalis，而不是游戏本身。插件会下载价格并保留本地副本。开启后会定期自动下载价格；关闭后每次需要更新价格时都必须点击“刷新市场价格”。"),
+            Setting<AutomaticallyDownloadPricesSetting>("自动下载价格"),
+            Setting<MarketRefreshTimeHoursSetting>("价格保留小时数"),
+            Setting<MarketBoardSaleCountLimitSetting>("包含的销售历史天数")
         );
     }
 }

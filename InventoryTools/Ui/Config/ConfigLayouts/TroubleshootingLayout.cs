@@ -7,12 +7,12 @@ public class TroubleshootingLayout : ConfigLayout
 {
     public override PageLayout Build()
     {
-        return Page("troubleshooting", "Troubleshooting",
-            Paragraph("Timings that only need changing if you are seeing a specific symptom. The defaults suit almost everyone."),
-            Section("Acquisition tracker",
-                Paragraph("The acquisition tracker watches what you craft, gather and loot so craft lists can tick themselves off. Both values are in seconds, and raising them trades responsiveness for reliability on a slow connection or a busy machine."),
-                Setting<AcquisitionTrackerLoginDelaySetting>("Wait this long after login before scanning"),
-                Setting<AcquisitionTrackerPersistStateSetting>("Keep tracking this long after you stop"))
+        return Page("troubleshooting", "疑难解答",
+            Paragraph("只有在遇到特定问题时才需要调整的时间参数。默认值适用于几乎所有人。"),
+            Section("获取追踪器",
+                Paragraph("获取追踪器会监视你的制作、采集和拾取，以便自动勾选制作清单。两个数值的单位均为秒，调高它们会以响应速度换取在慢速连接或繁忙机器上的可靠性。"),
+                Setting<AcquisitionTrackerLoginDelaySetting>("登录后等待多久再开始扫描"),
+                Setting<AcquisitionTrackerPersistStateSetting>("停止后继续追踪多久"))
         );
     }
 }

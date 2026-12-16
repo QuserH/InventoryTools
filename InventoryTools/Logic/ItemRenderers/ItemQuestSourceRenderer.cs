@@ -28,7 +28,7 @@ public class ItemQuestUseRenderer : ItemInfoRenderer<ItemQuestUse>
     private readonly ItemSheet _itemSheet;
     private readonly Dictionary<uint,string> _festivalNames;
     public override ItemInfoType Type { get; } = ItemInfoType.Quest;
-    public override string SingularName { get; } = "Quest";
+    public override string SingularName { get; } = "任务";
     public override bool ShouldGroup { get; } = true;
 
     public override Func<ItemSource, (Type, uint)>? RelatedType => source =>
@@ -95,7 +95,7 @@ public class ItemQuestSourceRenderer : ItemInfoRenderer<ItemQuestSource>
     private readonly Dictionary<uint,string> _festivalNames;
     public override RendererType RendererType { get; } = RendererType.Source;
     public override ItemInfoType Type { get; } = ItemInfoType.Quest;
-    public override string SingularName { get; } = "Quest";
+    public override string SingularName { get; } = "任务";
     public override string HelpText { get; } = "该物品来自任务吗？";
     public override bool ShouldGroup { get; } = true;
 

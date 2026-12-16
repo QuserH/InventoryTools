@@ -20,10 +20,10 @@ public class CraftWindowLayoutSetting : ChoiceSetting<WindowLayout>
     }
 
     public override string Key { get; set; } = "CraftWindowLayout";
-    public override string Name { get; set; } = "Craft Window Layout";
+    public override string Name { get; set; } = "制作窗口布局";
 
     public override string WizardName { get; } = "Craft Window";
-    public override string HelpText { get; set; } = "Set the layout of the craft window";
+    public override string HelpText { get; set; } = "设置制作窗口布局";
     
     public override string? Image { get; } = "craft_display";
 

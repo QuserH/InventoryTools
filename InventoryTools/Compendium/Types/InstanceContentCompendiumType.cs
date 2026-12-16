@@ -235,11 +235,11 @@ public class InstanceContentCompendiumType : CompendiumType<InstanceContent>
         viewBuilder.SetupDefaults(this, row);
 
         viewBuilder.AddTag(
-            () => _unlockState.IsInstanceContentUnlocked(row) ? "Unlocked" : "未解锁",
+            () => _unlockState.IsInstanceContentUnlocked(row) ? "已解锁" : "未解锁",
             () => "该副本是否已解锁？",
             () => _unlockState.IsInstanceContentUnlocked(row) ? ImGuiColors.HealerGreen : ImGuiColors.DalamudRed);
         viewBuilder.AddTag(
-            () => _uiStateService.IsInstanceContentCompleted(row) ? "Completed" : "未完成",
+            () => _uiStateService.IsInstanceContentCompleted(row) ? "已完成" : "未完成",
             () => "该副本是否已完成？",
             () => _uiStateService.IsInstanceContentCompleted(row) ? ImGuiColors.HealerGreen : ImGuiColors.DalamudRed);
 

@@ -19,7 +19,7 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "TooltipDisplayOwned";
-        public override string Name { get; set; } = "Add Item Locations";
+        public override string Name { get; set; } = "添加物品位置";
 
         public override string WizardName { get; } = "Add Item Locations";
 

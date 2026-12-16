@@ -114,7 +114,7 @@ public class TerritoryTypeCompendiumType : CompendiumType<IGrouping<string, Terr
         viewBuilder.AddCollectionRowRefSection(new CollectionRowRefSectionOptions()
         {
             SectionKey = "mobs",
-            SectionName = "Mobs",
+            SectionName = "怪物",
             RelatedRefs = mobs,
         });
     }

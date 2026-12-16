@@ -22,7 +22,7 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "addToActiveCraftListContextMenu";
-        public override string Name { get; set; } = "Context Menu - Add to Active Craft List";
+        public override string Name { get; set; } = "快捷菜单 - 添加到当前制作列表";
 
         public override string WizardName { get; } = "Add to Active Craft List";
 

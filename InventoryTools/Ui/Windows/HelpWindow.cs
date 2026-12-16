@@ -50,7 +50,7 @@ public class HelpWindow : GenericWindow
 
     public override void Initialize()
     {
-        WindowName = "Help";
+        WindowName = "帮助";
         Key = "help";
     }
 

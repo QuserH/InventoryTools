@@ -34,7 +34,7 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "ActiveCraftList";
-        public override string Name { get; set; } = "Active Craft List";
+        public override string Name { get; set; } = "当前制作列表";
 
         public override string HelpText { get; set; } =
             "This is the craft list that crafts will count towards.";

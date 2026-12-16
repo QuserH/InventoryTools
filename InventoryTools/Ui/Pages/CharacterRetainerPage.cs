@@ -99,17 +99,17 @@ namespace InventoryTools.Ui.Pages
                 return;
             }
 
-            ImGui.TextUnformatted("Are you sure you want to delete this " + character.CharacterType.FormattedName() + "?\nThis operation cannot be undone!\n\n");
+            ImGui.TextUnformatted("确定要删除该 " + character.CharacterType.FormattedName() + "？\n此操作无法撤销！\n\n");
             ImGui.Separator();
 
-            if (ImGui.Button("OK", new Vector2(120, 0) * ImGui.GetIO().FontGlobalScale))
+            if (ImGui.Button("确定", new Vector2(120, 0) * ImGui.GetIO().FontGlobalScale))
             {
                 RemoveCharacter(character.CharacterId);
                 ImGui.CloseCurrentPopup();
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("Cancel", new Vector2(120, 0) * ImGui.GetIO().FontGlobalScale))
+            if (ImGui.Button("取消", new Vector2(120, 0) * ImGui.GetIO().FontGlobalScale))
             {
                 ImGui.CloseCurrentPopup();
             }
@@ -373,7 +373,7 @@ namespace InventoryTools.Ui.Pages
                                 ImGui.OpenPopup("deleteCharacterConfirm");
                             }
 
-                            ImGuiUtil.HoverTooltip("Delete this " + character.CharacterType.FormattedName() + " and its inventories.");
+                            ImGuiUtil.HoverTooltip("删除该 " + character.CharacterType.FormattedName() + " 及其库存。");
                             DrawDeleteConfirmPopup(character);
 
                             if (_editMode)

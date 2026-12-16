@@ -53,7 +53,7 @@ public class CompendiumMapFeaturesWindow : UintWindow
 
         var relatedRows = _territoryTypeCompendiumType.GetRow(windowId);
         _territoryName = relatedRows?.FirstOrDefault()?.Base.PlaceName.ValueNullable?.Name.ToImGuiString() ?? "未知区域";
-        WindowName = _territoryName + " - " + "POIs";
+        WindowName = _territoryName + " - " + "兴趣点";
         var relatedIds = relatedRows?.Select(c => c.RowId).ToHashSet() ?? [];
 
         _results.Clear();
@@ -174,7 +174,7 @@ public class CompendiumMapFeaturesWindow : UintWindow
                 {
                     var rowId = rows[i];
 
-                    var name = _selectedType.GetName(rowId) ?? "Unknown";
+                    var name = _selectedType.GetName(rowId) ?? "未知";
                     var subtitle = _selectedType.GetSubtitle(rowId);
                     var location = _selectedType.GetLocation(rowId);
                     var icon = _selectedType.GetIcon(rowId);

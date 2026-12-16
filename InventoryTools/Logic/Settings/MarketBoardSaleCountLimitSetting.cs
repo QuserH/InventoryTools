@@ -29,7 +29,7 @@ namespace InventoryTools.Logic.Settings
         }
 
         public override string Key { get; set; } = "MBSaleCountLimit";
-        public override string Name { get; set; } = "Marketboard Sale History Days";
+        public override string Name { get; set; } = "市场布告板成交记录天数";
 
         public override string WizardName { get; } = "Sale History Limit";
 

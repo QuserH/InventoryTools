@@ -103,7 +103,7 @@ public class ItemCompendiumType : CompendiumType<ItemRow>
                 {
                     var isUnlocked = _unlockTrackerService.IsUnlocked(row);
                     if (isUnlocked == null) return "已获得？";
-                    return isUnlocked.Value ? "Acquired" : "未获得";
+                    return isUnlocked.Value ? "已获得" : "未获得";
                 },
                 () => "该物品是否已获得？",
                 () =>
@@ -116,7 +116,7 @@ public class ItemCompendiumType : CompendiumType<ItemRow>
 
         if (row.CanBeCrafted)
         {
-            viewBuilder.AddTag(() => "Craftable", () => "该物品是否可制作？");
+            viewBuilder.AddTag(() => "可制作", () => "该物品是否可制作？");
         }
         if (row.CanBeDesynthed)
         {
@@ -179,7 +179,7 @@ public class ItemCompendiumType : CompendiumType<ItemRow>
         if (allRequirements.Count > 0)
         {
             viewBuilder.AddTag(
-                () => allRequirements.All(r => r.IsMet) ? "Unlocked" : "未解锁",
+                () => allRequirements.All(r => r.IsMet) ? "已解锁" : "未解锁",
                 () => "是否满足该物品的全部解锁条件？",
                 () => allRequirements.All(r => r.IsMet) ? ImGuiColors.ParsedGreen : ImGuiColors.DalamudRed);
         }
@@ -192,15 +192,15 @@ public class ItemCompendiumType : CompendiumType<ItemRow>
             HideWhenEmpty = true
         });
 
-        viewBuilder.AddLink($"https://www.garlandtools.org/db/#item/{row.GarlandToolsId}", "Open in Garland Tools", "garlandtools");
-        viewBuilder.AddLink($"https://ffxivteamcraft.com/db/en/item/{row.RowId}", "Open in Teamcraft", "teamcraft");
+        viewBuilder.AddLink($"https://www.garlandtools.org/db/#item/{row.GarlandToolsId}", "在 Garland Tools 中打开", "garlandtools");
+        viewBuilder.AddLink($"https://ffxivteamcraft.com/db/en/item/{row.RowId}", "在 Teamcraft 中打开", "teamcraft");
         if (row.CanBePlacedOnMarket)
         {
-            viewBuilder.AddLink($"https://universalis.app/market/{row.RowId}", "Open in Universalis", "universalis");
+            viewBuilder.AddLink($"https://universalis.app/market/{row.RowId}", "在 Universalis 中打开", "universalis");
         }
 
         viewBuilder.AddLink($"https://ffxiv.gamerescape.com/wiki/{HttpUtility.UrlEncode(row.GamerEscapeName)}?useskin=Vector", "在 Gamerescape 中打开", "gamerescape");
-        viewBuilder.AddLink($"https://ffxiv.consolegameswiki.com/wiki/{HttpUtility.UrlEncode(row.ConsoleGamesWikiName)}", "Open in Console Games Wiki", "consolegameswiki");
+        viewBuilder.AddLink($"https://ffxiv.consolegameswiki.com/wiki/{HttpUtility.UrlEncode(row.ConsoleGamesWikiName)}", "在 Console Games Wiki 中打开", "consolegameswiki");
     }
 
     private (List<ObtainabilityRequirement> AllRequirements, List<MetadataSectionOptions.Row> Rows) BuildObtainabilityRows(ItemRow row)
