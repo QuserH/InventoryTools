@@ -1,22 +1,21 @@
 # Allagan Tools
-Dalamud plugin for inventory tracking, item searching, craft lists and item information(like garland tools).
+卫月插件，Fork自上游。因为原版作者没有适配国服，所以做了一个汉化+适配国服卫月的版本
+解决的问题：
+雇员背包，房屋、部队仓库等无法读取到道具数量的问题
+还加入了一些特色小功能，自行探索
 
-[![Download count](https://img.shields.io/endpoint?url=https://qzysathwfhebdai6xgauhz4q7m0mzmrf.lambda-url.us-east-1.on.aws/InventoryTools)](https://github.com/Critical-Impact/InventoryTools)
+## 安装
 
-## 安装 / 更新源（汉化版）
-
-在 Dalamud 的「设置 → 实验性 → 自定义插件仓库」中添加：
+在 Dalamud 的「设置 → 实验性 → 自定义插件仓库」中添加以下链接启用后直接搜索插件下载即可：
 
 ```
 https://raw.githubusercontent.com/QuserH/zh-repo/main/pluginmaster.json
 ```
 
-如果要使用Artisan,使用我的库链的版本即可
+为了照顾蓝卫月玩家，第三方版本无法直接通过库链安装官库有的插件。
+将Allagan Tools的标识由InventoryTools更改为了InventoryToolsZh。
+所以，本地有Allagan Tools的库存数据，会自动迁移到本插件中复用。
 
-
-## Support
-Open an issue here or join the goatplace discord.
-
-## Contributing
-
-Contributions are welcome, but please make an issue first before writing any code. It's possible what you want to implement is out of scope for this project, or could be reworked so that it would provide greater benefit.
+同时，有一些插件是根据标识去寻找InventoryTools标识从而产生联动效果的
+比如：Artisan 使用我的库链的版本
+或者自己手动将识别标识符更改成InventoryToolsZh即可
