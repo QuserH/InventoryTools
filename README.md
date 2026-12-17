@@ -2,7 +2,9 @@
 卫月插件，Fork自原版
 
 解决的问题：
+
 雇员背包，房屋、部队仓库等无法读取到道具数量的问题 + 全UI汉化
+
 还加入了一些特色小功能，自行探索
 
 ## 安装
@@ -14,9 +16,14 @@ https://raw.githubusercontent.com/QuserH/zh-repo/main/pluginmaster.json
 ```
 
 为了照顾蓝卫月玩家，第三方版本无法直接通过库链安装官库有的插件。
+
 将Allagan Tools的标识由InventoryTools更改为了InventoryToolsZh。
+
 所以，本地有Allagan Tools的库存数据，会自动迁移到本插件中复用。
 
+
 同时，有一些插件是根据标识去寻找InventoryTools标识从而产生联动效果的
+
 比如：Artisan 使用我的库链的版本
+
 或者自己手动将识别标识符更改成InventoryToolsZh即可
